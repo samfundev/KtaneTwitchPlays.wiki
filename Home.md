@@ -1,0 +1,1 @@
+This wiki contains information about things you need to know about this version of Twitch Plays KTANE.
