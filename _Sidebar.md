@@ -1,5 +1,6 @@
-## Introduction
+## Information
 * [[Home]]
+* [[Latest Build]]
 
 ## Levels
 * [[Streamer]]
@@ -10,5 +11,5 @@
 * [[NoPoints]]
 * [[User]]
 
-## Additional Resources
+## Modding
 * [[External Mod Module Support]]
