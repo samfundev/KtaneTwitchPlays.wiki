@@ -1,0 +1,1 @@
+Defusers are ___always___ able to interact with any active bomb, even if Twitch Plays at large is otherwise disabled for others’ use.
