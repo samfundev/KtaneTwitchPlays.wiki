@@ -1,9 +1,9 @@
 The channel’s broadcaster, and if applicable, the bot they’re using to process commands through, are always considered to be a SuperUser, and cannot demote themselves. (Other SuperUsers can succeed temporarily, but they’ll be reinstated upon reloading the game.)
-* !bonusscore <username> <number> - Able to give or take away points to/from anyone at will. Takes negative numbers if you need to penalize someone. (Note to lower-level users: it is unwise to attempt to use this command as a joke - if you try, you’ll get whatever points you designated taken away from yourself automatically.)
-* !reward <number> - Able to set a defusal bonus if chat manages to disarm the current bomb. This is a pool, and will be split as evenly as possible between all users who contributed module solves to the bomb. This must be set manually during any bomb you want to have a bonus for, as it self-resets to 0 if the bomb explodes.
-* !reloaddata - Capable of forcibly reloading all TP-related data.
-* !enabletwitchplays // !disabletwitchplays - Able to enable or disable Twitch Plays in general for most users. (Some power levels can still use certain commands even if Twitch Plays is generally disabled for everyone else.)
- * !enableinteractivemode // !disableinteractivemode - Able to enable or disable the broadcaster’s ability to directly interact with the game via their mouse. (The broadcaster can also manually enable Interactive Mode by focusing the game window and hitting Esc.)
-* !solveunsupportedmodules - Able to force-solve TP-unsupported modules when Twitch Plays is disabled.
-* !removesolvebasedmodules - Able to force-solve modules whose active state depends on other modules being solved (Forget-Me-Not, Souvenir, Turn the Keys).
- * !add <username> <level> // !remove <username> <level> - Able to promote/demote anyone to/from any position, including making them another SuperUser.
+* `!bonusscore <username> <number>` - Able to give or take away points to/from anyone at will. Takes negative numbers if you need to penalize someone. (Note to lower-level users: it is unwise to attempt to use this command as a joke - if you try, you’ll get whatever points you designated taken away from yourself automatically.)
+* `!reward <number>` - Able to set a defusal bonus if chat manages to disarm the current bomb. This is a pool, and will be split as evenly as possible between all users who contributed module solves to the bomb. This must be set manually during any bomb you want to have a bonus for, as it self-resets to 0 if the bomb explodes.
+* `!reloaddata` - Capable of forcibly reloading all TP-related data.
+* `!enabletwitchplays` // `!disabletwitchplays` - Able to enable or disable Twitch Plays in general for most users. (Some power levels can still use certain commands even if Twitch Plays is generally disabled for everyone else.)
+ * `!enableinteractivemode` // `!disableinteractivemode` - Able to enable or disable the broadcaster’s ability to directly interact with the game via their mouse. (The broadcaster can also manually enable Interactive Mode by focusing the game window and hitting Esc.)
+* `!solveunsupportedmodules` - Able to force-solve TP-unsupported modules when Twitch Plays is disabled.
+* `!removesolvebasedmodules` - Able to force-solve modules whose active state depends on other modules being solved (Forget-Me-Not, Souvenir, Turn the Keys).
+ * `!add <username> <level>` // `!remove <username> <level>` - Able to promote/demote anyone to/from any position, including making them another SuperUser.
