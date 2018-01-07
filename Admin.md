@@ -1,0 +1,1 @@
+Admins are __always__ able to interact with the Mission Binder and the Free Play Briefcase, even if Twitch Plays at large or that feature specifically is otherwise disabled for others’ use.
