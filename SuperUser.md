@@ -7,3 +7,6 @@ The channel’s broadcaster, and if applicable, the bot they’re using to proce
 * `!solveunsupportedmodules` - Able to force-solve TP-unsupported modules when Twitch Plays is disabled.
 * `!removesolvebasedmodules` - Able to force-solve modules whose active state depends on other modules being solved (Forget-Me-Not, Souvenir, Turn the Keys).
  * `!add <username> <level>` // `!remove <username> <level>` - Able to promote/demote anyone to/from any position, including making them another SuperUser.
+* `!setmultiplier <multiplier>` - Able to set the time mode multiplier. (Minimum of 1.0, Maximum of 10.0)
+* `!solvebomb` - Able to instantly solve ALL remaining modules present on the bomb, therefore defusing the bomb.
+* `!runraw <full mission id>` - Able to run a mission by its exact FULL mission ID. Examples of Full mission IDs are `mod_TwitchPlays_tpFMNHell` or `mod_Multiple Centurion Bombs Fatality_Vx4_Button (The)` or `firsttime`.  Be sure you get the ID exactly right, and that ALL required mods for that mission are loaded, or the game will soft lock.
