@@ -3,4 +3,4 @@ Admins are __always__ able to interact with the Mission Binder and the Free Play
 * `!bomb add time <time>` // `!bomb subtract time <time>` - Able to add or subtract time to/from the bomb. If you wish to for example add 2 days, 3 hours, 12 minutes, 33.512 seconds, use !bomb add time 2d 3h 12m 33s 512ms.
 * `!bomb add strikes <strikes>` // `!bomb remove strikes <strikes>` - Able to add/subtract strikes to/from the bomb.  Note. If the number of strikes added is greater than or equal to the strikes remaining, the bomb will detonate instantly.
 * `!bomb add strikelimit <count>` // `!bomb remove strikelimit <count>` - Able to add/subtract the number of strikes the bomb can take before exploding.  Note. If the strike limit is lowered to the exact number of strikes present on the bomb, the bomb will detonate instantly.
-* `![id] solve` - Able to instantly solve a single bomb module by its ID.
+* `!<id> solve` - Able to instantly solve a single bomb module by its ID.
