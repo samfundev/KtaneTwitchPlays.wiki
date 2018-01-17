@@ -22,7 +22,11 @@ All bomb commands are prefixed by !bomb
 * `timestamp` - Displays the time when the bomb was started.
 
 ### General Commands Available Always
-* `profile` - 
+* `profile <command>` - Command can be one of the following:
+  * `[disable <profile-name>]` - Disable a profile.
+  * `[enable <profile-name>]` - Enable a profile.
+  * `enabled` - List enabled profiles.
+  * `list` - List all profiles that can be enabled/disabled.
 
 ### General Commands Only Available When Defusing
 * `edgework` - Displays the edgework string.
@@ -32,13 +36,22 @@ All bomb commands are prefixed by !bomb
 
 ### General Commands Only Available In The Setup Room
 * `back` - Goes back to the setup room.
-* `freeplay <command>`. Commands can be one of the following:
+* `freeplay <command>`. Sets parameters for freeplay bombs. Sending any command to the Freeplay binder automatically picks it up. Commands can be one of the following:
+  * `bombs <number>` - Sets the number of bombs.
   * `drop` - Drops the freeplay briefcase.
   * `needy [on|off]` - Turns needy on and off.
   * `hardcore [on|off]` - Turns on hardcore mode.
   * `mods only [on|off]` - Turns the Mods Only key.
+  * `modules <number>` - Sets the module count.
   * `start` - Starts a freeplay bomb.
-  * `start <time> <modules> [hardcore] [needy] [vanilla | mods] - Starts a freeplay bomb with the requested characteristics.
+  * `start <time> <modules> [hardcore] [needy] [vanilla|mods]` - Starts a freeplay bomb with the requested characteristics.
+  * `time <time>` - Sets the bomb time.
+* `binder <command>` - Manipulate the bomb binder. Commands can be one of the following:
+  * `drop` - Drops the bomb binder.
+  * `[down|up]` - Selects the next/previous page.
+  * `hold` - Picks up the bomb binder. Binder must be held before doing other binder commands.
+  * `select [<number>]` - Selects the `<number>` entry on the current binder page.
+  * `select [<text>]` - Selects the first mission containing `<text>`.
 
 * `run <size> <distribution>` - Runs a bomb with a `<size>` and `<distribution>`. Available distributions:
   * `vanilla` - Vanilla = 100%, Modded = 0%
