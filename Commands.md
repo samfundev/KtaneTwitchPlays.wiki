@@ -3,9 +3,9 @@ Here you can find a list of all the commands that general users can do while Twi
 ### Module Commands
 All modules commands are prefixed by the ID of the module and then the command.
 * `claim` - Claims a module so that only you can give it commands. Reverse this by doing `!<id> unclaim`. 
-* `help` - Shows you information on the module including the manual and what commands you can give to interact with the module.
+* `help [html|pdf]` - Shows you information on the module including the manual and what commands you can give to interact with the module. If `html` or `pdf` is specified, then it gives you a link to the HTML or PDF file.
 * `show` - Focuses the module as if you were selecting it on a normal bomb for a few seconds.
-* `view` - Shows the module on one of the side cameras. Reverse this by doing `!<id> view`. Certain modules can also be pinned by adding the additional argument `pin` to end of the command.
+* `view` - Shows the module on one of the side cameras. Reverse this by doing `!<id> view`. Certain modules can also be pinned by adding the additional argument `pin` to end of the command. Reverse the view command by doing `<id> unview`.
 
 ### Bomb Commands
 All bomb commands are prefixed by !bomb
