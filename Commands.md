@@ -1,0 +1,1 @@
+Here you can find a list of all the commands that general users can do while Twitch Plays is active.
