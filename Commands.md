@@ -1,10 +1,10 @@
 Here you can find a list of all the commands that general users can do while Twitch Plays is active. 
 
-Module commands are preceded by the module's ID. For example, to claim module #17, type `!17 claim` in the Twitch chat. Bomb commands are preceded by `!bomb`. To flip the bomb, type `!bomb flip`. General commands are preceded by only "!". For example, to display the edgework message, type "!edgework".
+There are three kinds of commands: Module Commands, Bomb Commands, and General Commands. Module Commands relate to a specific module and are preceded by the module's ID. For example, to claim module #17, type `!17 claim` in the Twitch chat. Bomb Commands address the bomb in general and are preceded by `!bomb`. For example, to flip the bomb, type `!bomb flip`. Finally, General Commands are preceded are preceded "!". For example, to display the edgework message, type "!edgework".
 
 ### Module Commands
 * `claim` - Claim a module so that only you can give it commands. Reverse this by using the `unclaim` command.
-* `help` - Show information on the module including the manual and what commands you can give to interact with the module. `manual` is a synonym.
+* `help` - Show information on the module including the manual and what commands you can give to interact with the module.
 * `player` - Shows the person who claimed the module.
 * `queue flip` - Flips the bomb when the module is solved. Can be reversed by doing `!<id> cancel bomb flip`.
 * `show` - Focuses the module as if you were selecting it on a normal bomb for a few seconds.
@@ -31,7 +31,7 @@ Module commands are preceded by the module's ID. For example, to claim module #1
 ### General Commands Only Available When Defusing
 * `edgework [<string>]` - If `[<string>]` is present, sets the edgework message. Otherwise, it displays the edgework message.
 * `find <string>` - Finds all modules that contain `<string>` in their name.
-* `notes<n> [<string>]` - If `[<string>]` is present, sets a note's message. Otherwise, it displays the note's message. `<n>` can be 1, 2, 3, or 4.
+* `notes<n> [<string>]` - If `[<string>]` is present, sets a note's message. Otherwise, it displays the note's message. `<n>` is a number between 1 and 4.
 * `unclaimed` - Lists some modules that are claimed by other users.
 
 ### General Commands Only Available In The Setup Room
