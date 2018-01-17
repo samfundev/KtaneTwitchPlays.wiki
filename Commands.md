@@ -18,4 +18,5 @@ All bomb commands are prefixed by !bomb
 * `find <string>` - Finds all modules that contain <string> in their name.
 
 ### General Commands Available Between Bombs
+* `back` - Go back to the setup room.
 * `run <size> <module-types>`
