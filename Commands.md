@@ -24,4 +24,11 @@ All bomb commands are prefixed by !bomb
 
 ### General Commands Available Between Bombs
 * `back` - Go back to the setup room.
-* `run <size> <distribution>` - Runs a bomb with a `<size>` and `<distribution>`.  `<size>` can be something like 31, 49, 71, 101, etc.  `<distribution>` can be vanilla, light, mixed light, mixed, mixed heavy, heavy, or mods.
+* `run <size> <distribution>` - Runs a bomb with a `<size>` and `<distribution>`. Available distributions:
+  * `vanilla` - Vanilla = 100%, Modded = 0%
+  * `mods` - Vanilla = 0%, Modded = 100%
+  * `mixed` - Vanilla = 50%, Modded = 50%
+  * `mixedlight` - Vanilla = 67%, Modded = 33%
+  * `mixedheavy` - Vanilla = 33%, Modded = 67%
+  * `light` - Vanilla = 80%, Modded = 20%
+  * `heavy` - Vanilla = 20%, Modded = 80%
