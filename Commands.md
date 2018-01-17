@@ -19,6 +19,8 @@ All bomb commands are prefixed by !bomb
 * `profile` - 
 
 ### General Commands Available During Defusing
+* `edgework` - Display the edgework string.
+* `edgework <string>` - Sets the edgework string.
 * `find <string>` - Finds all modules that contain `<string>` in their name.
 * `unclaimed` - Lists some modules that are claimed by other users.
 
