@@ -1,0 +1,1 @@
+The streamer role is given to the channel that it hosting Twitch Plays but doesn't get any other special benefits besides having access to the commands of the lower levels.
