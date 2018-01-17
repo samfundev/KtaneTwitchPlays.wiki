@@ -11,7 +11,7 @@ All modules commands are prefixed by the ID of the module and then the command. 
 * `view` - Shows the module on one of the side cameras. Reverse this by doing `!<id> view`. Certain modules can also be pinned by adding the additional argument `pin` to end of the command. Reverse the view command by doing `<id> unview`.
 
 ### Bomb Commands
-All bomb commands are prefixed by !bomb
+All bomb commands are prefixed by `!bomb`
 * `drop` - Drops the bomb.
 * `edgework` - Rotates the bomb so you can see the edges.
 * `edgework 45` - Like !edgework, only the bomb rotates 45 degrees at a time.
@@ -22,6 +22,7 @@ All bomb commands are prefixed by !bomb
 * `timestamp` - Displays the time when the bomb was started.
 
 ### General Commands Available Always
+General commands are preceded by "!" only.
 * `profile <command>` - Command can be one of the following:
   * `[disable <profile-name>]` - Disable a profile.
   * `[enable <profile-name>]` - Enable a profile.
