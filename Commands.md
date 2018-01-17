@@ -1,9 +1,10 @@
-Here you can find a list of all the commands that general users can do while Twitch Plays is active.
+Here you can find a list of all the commands that general users can do while Twitch Plays is active. 
+
+Module commands are preceded by the module's ID. For example, to claim module #17, type `!17 claim` in the Twitch chat. Bomb commands are preceded by `!bomb`. To flip the bomb, type `!bomb flip`. General commands are preceded by only "!". For example, to display the edgework message, type "!edgework".
 
 ### Module Commands
-All modules commands are prefixed by the ID of the module and then the command.  For example, to claim the module #17, type `!17 claim` in the Twitch chat.
-* `claim` - Claims a module so that only you can give it commands. Reverse this by doing `!<id> unclaim`. 
-* `help` - Shows you information on the module including the manual and what commands you can give to interact with the module. `manual` is a synonym.
+* `claim` - Claim a module so that only you can give it commands. Reverse this by using the `unclaim` command.
+* `help` - Show information on the module including the manual and what commands you can give to interact with the module. `manual` is a synonym.
 * `player` - Shows the person who claimed the module.
 * `queue flip` - Flips the bomb when the module is solved. Can be reversed by doing `!<id> cancel bomb flip`.
 * `show` - Focuses the module as if you were selecting it on a normal bomb for a few seconds.
@@ -11,7 +12,6 @@ All modules commands are prefixed by the ID of the module and then the command. 
 * `view` - Shows the module on one of the side cameras. Reverse this by doing `!<id> view`. Certain modules can also be pinned by adding the additional argument `pin` to end of the command. Reverse the view command by doing `<id> unview`.
 
 ### Bomb Commands
-All bomb commands are prefixed by `!bomb`.
 * `drop` - Drops the bomb.
 * `edgework` - Rotates the bomb so you can see the edges.
 * `edgework 45` - Like !edgework, only the bomb rotates 45 degrees at a time.
@@ -22,7 +22,6 @@ All bomb commands are prefixed by `!bomb`.
 * `timestamp` - Displays the time when the bomb was started.
 
 ### General Commands Available Always
-General commands are preceded by "!" only.
 * `profile <command>` - Command can be one of the following:
   * `[disable <profile-name>]` - Disable a profile.
   * `[enable <profile-name>]` - Enable a profile.
@@ -30,9 +29,9 @@ General commands are preceded by "!" only.
   * `list` - List all profiles that can be enabled/disabled.
 
 ### General Commands Only Available When Defusing
-* `edgework` - Displays the edgework string.
-* `edgework <string>` - Sets the edgework string.
+* `edgework [<string>]` - If `[<string>]` is present, sets the edgework message. Otherwise, it displays the edgework message.
 * `find <string>` - Finds all modules that contain `<string>` in their name.
+* `notes<n> [<string>]` - If `[<string>]` is present, sets a note's message. Otherwise, it displays the note's message. `<n>` can be 1, 2, 3, or 4.
 * `unclaimed` - Lists some modules that are claimed by other users.
 
 ### General Commands Only Available In The Setup Room
