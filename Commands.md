@@ -1,7 +1,7 @@
 Here you can find a list of all the commands that general users can do while Twitch Plays is active.
 
 ### Module Commands
-All modules commands are prefixed by the ID of the module and then the command.
+All modules commands are prefixed by the ID of the module and then the command.  For example, to claim the module #17, type `!17 claim` in the Twitch chat.
 * `claim` - Claims a module so that only you can give it commands. Reverse this by doing `!<id> unclaim`. 
 * `help` - Shows you information on the module including the manual and what commands you can give to interact with the module. `manual` is a synonym.
 * `player` - Shows the person who claimed the module.
