@@ -2,6 +2,10 @@
 * [[Home]]
 * [[Latest Build]]
 
+## Help
+
+* [[Commands]]
+
 ## Levels
 * [[Streamer]]
 * [[SuperUser]]
