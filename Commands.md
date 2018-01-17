@@ -18,13 +18,13 @@ All bomb commands are prefixed by !bomb
 ### General Commands Available Always
 * `profile` - 
 
-### General Commands Available During Defusing
+### General Commands Only Available When Defusing
 * `edgework` - Display the edgework string.
 * `edgework <string>` - Sets the edgework string.
 * `find <string>` - Finds all modules that contain `<string>` in their name.
 * `unclaimed` - Lists some modules that are claimed by other users.
 
-### General Commands Available Between Bombs
+### General Commands Only Available Between Bombs
 * `back` - Go back to the setup room.
 * `run <size> <distribution>` - Runs a bomb with a `<size>` and `<distribution>`. Available distributions:
   * `vanilla` - Vanilla = 100%, Modded = 0%
