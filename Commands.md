@@ -9,11 +9,10 @@ All modules commands are prefixed by the ID of the module and then the command.
 
 ### Bomb Commands
 All bomb commands are prefixed by !bomb
-* `flip` - Turns the bomb to the other side.  Same as `turn`.
-* `turn` - Turns the bomb to the other side.  Sam as `flip`.
-
 * `edgework` - Rotate the bomb so you can see the edges.
 * `edgework45` - Like !edgework, only the bomb rotates 45 degrees at a time.
+* `flip` - Turns the bomb to the other side.  Same as `turn`.
+* `turn` - Turns the bomb to the other side.  Sam as `flip`.
 
 ### General Commands Available During Defusing
 * `find <string>` - Finds all modules that contain <string> in their name.
