@@ -15,7 +15,7 @@ All bomb commands are prefixed by !bomb
 * `turn` - Turns the bomb to the other side.  Sam as `flip`.
 
 ### General Commands Available During Defusing
-* `find <string>` - Finds all modules that contain <string> in their name.
+* `find <string>` - Finds all modules that contain string in their name.
 
 ### General Commands Available Between Bombs
 * `back` - Go back to the setup room.
