@@ -12,7 +12,11 @@ All bomb commands are prefixed by !bomb
 * `edgework` - Rotate the bomb so you can see the edges.
 * `edgework 45` - Like !edgework, only the bomb rotates 45 degrees at a time.
 * `flip` - Turns the bomb to the other side.  Same as `turn`.
+* `time` - 
 * `turn` - Turns the bomb to the other side.  Sam as `flip`.
+
+### General Commands Available Always
+* `profile` - 
 
 ### General Commands Available During Defusing
 * `find <string>` - Finds all modules that contain `<string>` in their name.
@@ -20,4 +24,4 @@ All bomb commands are prefixed by !bomb
 
 ### General Commands Available Between Bombs
 * `back` - Go back to the setup room.
-* `run <size> <distribution>` - Runs a bomb with a `<size>` and `<distribution>`.
+* `run <size> <distribution>` - Runs a bomb with a `<size>` and `<distribution>`.  `<size>` can be something like 31, 49, 71, 101, etc.  `<distribution>` can be vanilla, light, mixed light, mixed, mixed heavy, heavy, or mods.
