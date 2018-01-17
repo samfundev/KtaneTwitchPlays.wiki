@@ -9,7 +9,7 @@ All modules commands are prefixed by the ID of the module and then the command.
 
 ### Bomb Commands
 All bomb commands are prefixed by !bomb
-* `edgework` - Rotate the bomb so you can see the edges.
+* `edgework` - Rotates the bomb so you can see the edges.
 * `edgework 45` - Like !edgework, only the bomb rotates 45 degrees at a time.
 * `flip` - Turns the bomb to the other side.  Same as `turn`.
 * `time` - 
@@ -19,13 +19,13 @@ All bomb commands are prefixed by !bomb
 * `profile` - 
 
 ### General Commands Only Available When Defusing
-* `edgework` - Display the edgework string.
+* `edgework` - Displays the edgework string.
 * `edgework <string>` - Sets the edgework string.
 * `find <string>` - Finds all modules that contain `<string>` in their name.
 * `unclaimed` - Lists some modules that are claimed by other users.
 
 ### General Commands Only Available Between Bombs
-* `back` - Go back to the setup room.
+* `back` - Goes back to the setup room.
 * `run <size> <distribution>` - Runs a bomb with a `<size>` and `<distribution>`. Available distributions:
   * `vanilla` - Vanilla = 100%, Modded = 0%
   * `light` - Vanilla = 80%, Modded = 20%
