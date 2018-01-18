@@ -45,6 +45,7 @@ This implementation option will allow you to do the following:
     * `"autosolve"` can be used to automatically solve the module, as if it threw an exception while solving.
     * `"detonate"` can be used to explode the bomb instantly.
     * `"waiting music"` can be used to play the waiting music if a command will take long to finish.
+    * `"hide camera"` can be used to hide the heads-up display and cameras while doing quaternion rotations, if it is expected that the camera/hud will get in the way.
 * A `Quaternion` object to change the orientation of the bomb; this is only useful for very specific scenarios that require re-orientation of the bomb to inspect the module (e.g. Perspective Pegs, Rubik's Cube)
 * A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the module name.
 
