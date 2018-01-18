@@ -26,8 +26,8 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 
 ### General Commands Available Always
 * `profile <command>` - Command can be one of the following:
-  * `[disable <profile-name>]` - Disable a profile.
-  * `[enable <profile-name>]` - Enable a profile.
+  * `disable <profile-name>` - Disable a profile.
+  * `enable <profile-name>` - Enable a profile.
   * `enabled` - List enabled profiles.
   * `list` - List all profiles that can be enabled/disabled.
 
