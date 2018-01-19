@@ -20,6 +20,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `edgework 45` - Like !edgework, only the bomb rotates 45 degrees at a time.
 * `flip` - Flip the bomb to the other side.
 * `hold` - Pick up the bomb.
+* `log` - Provide a link to the log file. Only works between bombs.
 * `<side>` - Show `<side>` of the bomb.
 * `status` - Shows information about the status of the bomb, including solves and total module count.
 * `time` - Display the current time on the bomb.
