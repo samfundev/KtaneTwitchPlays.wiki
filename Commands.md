@@ -36,6 +36,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `edgework [<string>]` - If `[<string>]` is present, set the edgework message. Otherwise, display the edgework message.
 * `find <string>` - Find all modules that contain `<string>` in their name.
 * `notes<n> [<string>]` - If `[<string>]` is present, set a note's message. Otherwise, display the note's message. `<n>` is a number between 1 and 4.
+* `notes<n>clear` - Clears the specified notes message.
 * `unclaimed` - List some modules that are claimed by other users.
 
 ### General Commands Only Available In The Setup Room
