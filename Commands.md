@@ -32,6 +32,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
   * `list` - List all profiles that can be enabled/disabled.
 
 ### General Commands Only Available When Defusing
+* `claims` - Display a list of the modules you've got claimed.
 * `edgework [<string>]` - If `[<string>]` is present, set the edgework message. Otherwise, display the edgework message.
 * `find <string>` - Find all modules that contain `<string>` in their name.
 * `notes<n> [<string>]` - If `[<string>]` is present, set a note's message. Otherwise, display the note's message. `<n>` is a number between 1 and 4.
