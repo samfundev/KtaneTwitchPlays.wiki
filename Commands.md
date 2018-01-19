@@ -18,9 +18,9 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `drop` - Drops the bomb.
 * `edgework` - Rotate the bomb so you can see the edges.
 * `edgework 45` - Like !edgework, only the bomb rotates 45 degrees at a time.
-* `edgework <side>` - Show `<side>` of the bomb.
 * `flip` - Flip the bomb to the other side.
 * `hold` - Pick up the bomb.
+* `<side>` - Show `<side>` of the bomb.
 * `time` - Display the current time on the bomb.
 * `timestamp` - Display the time when the bomb was started.
 
