@@ -21,6 +21,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `flip` - Flip the bomb to the other side.
 * `hold` - Pick up the bomb.
 * `<side>` - Show `<side>` of the bomb.
+* `status` - Shows information about the status of the bomb, including solves and total module count.
 * `time` - Display the current time on the bomb.
 * `timestamp` - Display the time when the bomb was started.
 
