@@ -1,4 +1,4 @@
-Here you can find a list of all the commands that general users can do while Twitch Plays is active. 
+Here you can find a list of all the commands that normal users can do while Twitch Plays is active. It does not include commands specific to certain modules. For those, use the `!<module-id> help` command.
 
 There are three kinds of commands: Module Commands, Bomb Commands, and General Commands. 
 * Module Commands relate to a specific module and are preceded by the module's ID. For example, to claim module #17, type `!17 claim` in the Twitch chat. 
