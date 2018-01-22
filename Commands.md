@@ -3,7 +3,7 @@ Here you can find a list of all the commands that normal users can do while Twit
 There are three kinds of commands: Module Commands, Bomb Commands, and General Commands. 
 * Module Commands relate to a specific module and are preceded by the module's ID. For example, to claim module #17, type `!17 claim` in the Twitch chat. 
 * Bomb Commands address the bomb in general and are preceded by `!bomb`. For example, to flip the bomb, type `!bomb flip`. 
-* General Commands are preceded are preceded "!". For example, to display the edgework message, type `!edgework`.
+* General Commands are preceded are preceded `!`. For example, to display the edgework message, type `!edgework`.
 
 ### Module Commands
 * `claim` - Claim a module so that only you can give it commands. Reverse this by using the `unclaim` command.
