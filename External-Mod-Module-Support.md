@@ -47,6 +47,7 @@ This implementation option will allow you to do the following:
     * `"waiting music"` can be used to play the waiting music if a command will take long to finish.
     * `"hide camera"` can be used to hide the heads-up display and cameras while doing quaternion rotations, if it is expected that the camera/hud will get in the way.
 * A `Quaternion` object to change the orientation of the bomb; this is only useful for very specific scenarios that require re-orientation of the bomb to inspect the module (e.g. Perspective Pegs, Rubik's Cube)
+* A `Quaternion[]` object to change the orientation of the bomb, and the camera side view.  This object should have two Quaternions in it.  One is the form of (Quaternion.Euler(x,0,0) * Quaternion.Euler(0,y,0) * (Quaternion.Euler(0,0,z)), and the second one in the form of Quaternion.Euler(x,y,z) The former is for the Bomb, the latter for the camera side view.).
 * A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the module name.
 
 You could also interact directly with your own `KMSelectable` objects without passing them through to *TP:KTaNE*.
