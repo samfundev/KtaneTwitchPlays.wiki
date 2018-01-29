@@ -4,3 +4,5 @@ Admins are __always__ able to interact with the Mission Binder and the Free Play
 * `!bomb add strikes <strikes>` // `!bomb remove strikes <strikes>` - Able to add/subtract strikes to/from the bomb.  Note. If the number of strikes added is greater than or equal to the strikes remaining, the bomb will detonate instantly.
 * `!bomb add strikelimit <count>` // `!bomb remove strikelimit <count>` - Able to add/subtract the number of strikes the bomb can take before exploding.  Note. If the strike limit is lowered to the exact number of strikes present on the bomb, the bomb will detonate instantly.
 * `!<id> solve` - Able to instantly solve a single bomb module by its ID.
+* `!enablecamerawall` - Adds 12 additional module view cameras in the middle portion of the screen.
+* `!disablecamerawall` - Removes the 12 camera slots from the middle portion of the screen.  If any modules were view pinned in that portion, this view pin will be enforced onto one of the side view cameras.
