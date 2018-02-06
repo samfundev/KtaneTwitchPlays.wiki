@@ -17,3 +17,4 @@
 
 ## Modding
 * [[External Mod Module Support]]
+* [[External Mod Holdable Support]]
