@@ -1,4 +1,4 @@
-The main branch contains functionality to allow mod holdables to provide command response directly from within their own code, without having to write a command response class in *TP:KTaNE*. There are currently two implementation options available for providing the interaction: a simple way and a more complex way.
+The main branch contains functionality to allow mod holdables to provide command response directly from within their own code, without having to write a command response class in *TP:KTaNE*. There are currently two implementation options available for providing the interaction: a simple way and a more complex way.  You must also declare `string TwitchHelpMessage`.
 
 ## Easy/Simple Implementation
 This option is useful for issuing a simple sequence of `KMSelectable` object interactions, like in *Keypad*. The method should have the exact signature declared below (can be either public or non-public, but must be non-static):
