@@ -1,4 +1,4 @@
-The main branch contains functionality to allow mod modules to provide command response directly from within their own module code, without having to write a command response class in *TP:KTaNE*. There are currently two implementation options available for providing the interaction: a simple way and a more complex way.
+The main branch contains functionality to allow mod holdables to provide command response directly from within their own code, without having to write a command response class in *TP:KTaNE*. There are currently two implementation options available for providing the interaction: a simple way and a more complex way.
 
 ## Easy/Simple Implementation
 This option is useful for issuing a simple sequence of `KMSelectable` object interactions, like in *Keypad*. The method should have the exact signature declared below (can be either public or non-public, but must be non-static):
@@ -16,7 +16,7 @@ If at any point a `KMSelectable` interaction will cause a strike, *TP:KTaNE* wil
 **Do not** implement this option if:
 * You have to hold down on an interaction (like in *The Button*)
 * Buttons have to be pressed in a time-critical manner (like *Light Cycle*, *Crazy Talk*, *Color Flash*)
-* The module has a delay between the `KMSelectable` interaction and a strike/solve being awarded (like *Two Bits*, *Cheap Checkout*, *Simon Screams*)
+* The holdable has a delay between the `KMSelectable` interaction and a strike/solve being awarded (like *Two Bits*, *Cheap Checkout*, *Simon Screams*)
 
 ## Advanced Implementation
 This option allows for full flexibility of interaction, by asking you to implement a coroutine-like method. If you don't know how to write coroutines in Unity, I recommend reading up on the [Unity documentation](https://docs.unity3d.com/Manual/Coroutines.html) to better understand how coroutines work. The method should have the exact signature declared below (can be either public or non-public, but must be non-static):
@@ -40,7 +40,7 @@ This implementation option will allow you to do the following:
     * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
     * `"waiting music"` can be used to play the waiting music if a command will take long to finish.
 * A `Quaternion` object to change the orientation of the holdable; Only really required if your holdable has more than just the front and back side.
-* A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the module name.
+* A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the name.
 
 You could also interact directly with your own `KMSelectable` objects without passing them through to *TP:KTaNE*.
 
@@ -51,7 +51,7 @@ Also, be aware that *TP:KTaNE* plays the commands out in a single-queue and does
 If at any point, the holdable causes a strike as a result of the command, the IEnumerator will stop being processed, unless you have yield returned `"multiple strikes"`
 
 ## Additional Implementation Tasks
-All of the tasks mentioned below are purely optional, but allow for a richer user-to-module interaction. Again, these can be public or non-public as before, but must still be non-static.
+All of the tasks mentioned below are purely optional, but allow for a richer user-to-holdable interaction. Again, these can be public or non-public as before, but must still be non-static.
 
     bool TwitchShouldCancelCommand;
 
