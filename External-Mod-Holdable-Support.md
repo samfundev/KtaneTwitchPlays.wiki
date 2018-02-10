@@ -59,4 +59,4 @@ Declaring this field is a way for the *Advanced Implementation* to be notified t
 
     string TwitchHelpMessage;
 
-Declaring this field allows you to specify the help message displaying examples of how to input the command, when `!{id} help` is entered into chat. Use the `{0}` string token to denote where the holdable's ID should be inserted into the help text.
+This field allows you to specify the help message displaying examples of how to input the command, when `!{id} help` is entered into chat. Use the `{0}` string token to denote where the holdable's ID should be inserted into the help text. **Declaring this field is mandatory.**
