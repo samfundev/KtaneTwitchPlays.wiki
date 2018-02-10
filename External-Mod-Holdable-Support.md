@@ -55,6 +55,7 @@ This implementation option will allow you to do the following:
     The second object is only used when the command sender does have permission to perform the command. It can be of the following types.
         * `Action` - Action to be performed if permission is granted.
         * `IEnumerator` - where execution is to resume if permission is granted.
+
     The third object is used only when the command sender doesn't have permission to perform the command.  It can be of the following types.
         * `string` containing `sendtochat message` or `sendtochaterror message` or `parseerror`
         * `Action` - Action to be performed if permission is denied.
