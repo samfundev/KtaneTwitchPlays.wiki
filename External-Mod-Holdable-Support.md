@@ -40,6 +40,7 @@ This implementation option will allow you to do the following:
     * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
     * `"waiting music"` can be used to play the waiting music if a command will take long to finish.
 * A `Quaternion` object to change the orientation of the holdable; Only really required if your holdable has more than just the front and back side.
+* A `Dictionary<string, bool>` object to define custom true/false settings that can be checked for at a later time.
 * A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the name.
 * A `object[]` containing a `string`, `object`, `object` in that order.  This allows for asking if the user that submitted the command has permission to perform that command.  
     * For the `string`, these are the permission asking types.
@@ -53,6 +54,7 @@ This implementation option will allow you to do the following:
         * `"mod"`
         * `"defuser-only"`
         * `"defuser"`
+        * Any mod defined string specified in a previously yielded `Dictionary <string,bool>` object.
     * The second object is only used when the command sender does have permission to perform the command. It can be of the following types.
         * `Action` - Action to be performed if permission is granted.
         * `IEnumerator` - where execution is to resume if permission is granted.
