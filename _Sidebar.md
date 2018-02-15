@@ -3,7 +3,7 @@
 * [[Latest Build]]
 
 ## Help
-
+* [[Setup]]
 * [[Commands]]
 
 ## Levels
