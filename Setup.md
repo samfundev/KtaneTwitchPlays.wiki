@@ -10,7 +10,13 @@ Inside the *.zip file will be a folder called `TwitchPlays`; drop that folder in
 Initially launch *KTaNE* with mods enabled. This will generate a template mod settings JSON file for *TP:KTaNE* in the user-data folder for *KTaNE*. Close *KTaNE* and open up the mod settings file.
 
 On Windows, this is located at:<br />
-`%appdata%/../LocalLow/Steel Crate Games/Keep Talking and Nobody Explodes/Modsettings/twitchplays.txt`
+`%appdata%/../LocalLow/Steel Crate Games/Keep Talking and Nobody Explodes/Modsettings/twitch plays-settings.txt`
+
+On Mac, this is located at:<br />
+`~/Library/Application Support/com.steelcrategames.keeptalkingandnobodyexplodes/Modsettings/twitch plays-settings.txt`
+
+On Linux, this is located at:<br />
+`~/.config/unity3d/Steel Crate Games/Keep Talking and Nobody Explodes/Modsettings/twitch plays-settings.txt`
 
 The file should look a little like this:
 
