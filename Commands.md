@@ -13,6 +13,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `show` - Focus the module as if you were selecting it on a normal bomb for a few seconds.
 * `take` - Request that a module be unclaimed. The person who currently has the module claimed has one minute to issue a `!<id> mine` command, to indicate that they are still working on the module.
 * `view` - Show the module on one of the side cameras. Reverse this by doing `!<id> view`. Certain modules can also be pinned by adding the additional argument `pin` to end of the command. Reverse the view command by doing `<id> unview`.
+* `claimview` - Combines `claim` and `view` into one command. Reverse the command with `<id> unclaimview`
 
 ### Bomb Commands
 * `drop` - Drops the bomb.
@@ -38,6 +39,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `edgework [<string>]` - If `[<string>]` is present, set the edgework message. Otherwise, display the edgework message.
 * `find <string>` - Find all modules that contain `<string>` in their name. Find multiple modules by separating the names with `;`.
 * `notes<n> [<string>]` - If `[<string>]` is present, set a note's message. Otherwise, display the note's message. `<n>` is a number between 1 and 4.
+* `notes<n>append <string>` - Appends `<string>` to the note's message.
 * `notes<n>clear` - Clears the specified notes message.
 * `unclaimed` - List some modules that are claimed by other users.
 
@@ -59,6 +61,10 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
   * `hold` - Pick up the bomb binder. Binder must be held before doing other binder commands.
   * `select [<number>]` - Select the `<number>` entry on the current binder page.
   * `select [<text>]` - Select the first mission containing `<text>`.
+* `elevator [<command>]` - If `<command>` is present, sets the elevator state according to that command, the the elevators current state is pasted to chat. If Elevator mode is on, the Maximum bomb size is 54 modules.
+  * `on` - Turns on Elevator mode.
+  * `off` - Turns off Elevator mode.
+  * `toggle` - Toggles Elevator mode.
 
 * `run <size> <distribution>` - Run a bomb with a `<size>` and `<distribution>`. Common sizes are 23, 31, 49, 71, and 101. Available distributions:
   * `vanilla` - Vanilla = 100%, Modded = 0%
