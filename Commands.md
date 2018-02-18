@@ -36,7 +36,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 ### General Commands Only Available When Defusing
 * `claims` - Display a list of the modules you've got claimed.
 * `edgework [<string>]` - If `[<string>]` is present, set the edgework message. Otherwise, display the edgework message.
-* `find <string>` - Find all modules that contain `<string>` in their name.
+* `find <string>` - Find all modules that contain `<string>` in their name. Find multiple modules by separating the names with `;`.
 * `notes<n> [<string>]` - If `[<string>]` is present, set a note's message. Otherwise, display the note's message. `<n>` is a number between 1 and 4.
 * `notes<n>clear` - Clears the specified notes message.
 * `unclaimed` - List some modules that are claimed by other users.
