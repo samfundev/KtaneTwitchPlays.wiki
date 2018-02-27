@@ -71,6 +71,10 @@ Declaring this field allows you to specify the manual that is looked up on [The 
 
 Declaring this field allows you to specify the help message displaying examples of how to input the command, when `!{id} help` is entered into chat. Use the `{0}` string token to denote where the module's ID should be inserted into the help text.
 
+    bool UsesVanillaRuleModifierAPI;
+
+Declaring this field lets twitch plays know that this module possibly Generates custom rules based off of the Vanilla Rule Modifier seed, depending on whether it is currently true or not.  If it is true, then the `![id] help` command will link to the correct manual for the seed the bomb is currently on.
+
 ## Examples
 
 ### Easy/Simple Option
