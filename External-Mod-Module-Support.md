@@ -57,7 +57,7 @@ Be aware that the coroutine should `yield return` something if the command given
 Also, be aware that *TP:KTaNE* plays the commands out in a single-queue and doesn't dispatch the actions simultaneously. To this fact, ensure that your command response doesn't halt the coroutine excessively, unless the module's design explicitly infers this style of behaviour (like releasing a button on a specific condition).
 
 ## Additional Implementation Tasks
-All of the tasks mentioned below are purely optional, but allow for a richer user-to-module interaction. Again, these can be public or non-public as before, but must still be non-static.
+All of the tasks mentioned below are purely optional, but allow for a richer user-to-module interaction. Again, these can be public or non-public.
 
     bool TwitchShouldCancelCommand;
 
@@ -73,7 +73,7 @@ Declaring this field allows you to specify the help message displaying examples 
 
     bool UsesVanillaRuleModifierAPI;
 
-Declaring this field lets twitch plays know that this module possibly Generates custom rules based off of the Vanilla Rule Modifier seed, depending on whether it is currently true or not.  If it is true, then the `![id] help` command will link to the correct manual for the seed the bomb is currently on.
+Declaring this field lets twitch plays know that this module possibly Generates custom rules based off of the Vanilla Rule Modifier seed, depending on whether it is currently true or not.  If it is true, then the `!{id} manual` command will link to the correct manual for the seed the bomb is currently on.
 
 ## Examples
 
