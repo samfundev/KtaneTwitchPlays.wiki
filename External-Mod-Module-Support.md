@@ -42,7 +42,6 @@ This implementation option will allow you to do the following:
     * `"sendtochat {message}"` Send a message directly to twitch chat.
     * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
     * `"multiple strikes"` Indicates that the issued command is going to cause more than one strike, so should disable the internal strike tracker in order to avoid flooding the chat with `"VoteNay Module {id} got a strike! +1 strike to {Nickname}"` for as many strikes as will be awarded.
-    * `"award strikes {count}"` Used after `"multiple strikes"` to actually award the strikes to the author of the command.  Be sure this is done AFTER the command that is going to cause multiple strikes is processed, before returning control to twitch plays.
     * `"autosolve"` can be used to automatically solve the module, as if it threw an exception while solving.
     * `"detonate"` can be used to explode the bomb instantly.
     * `"waiting music"` can be used to play the waiting music if a command will take long to finish.
