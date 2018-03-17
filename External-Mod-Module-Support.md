@@ -41,6 +41,7 @@ This implementation option will allow you to do the following:
     * `"cancelled"` indicates that you have stopped processing the command in response to the `TwitchShouldCancelCommand` bool being set to true.
     * `"sendtochat {message}"` Send a message directly to twitch chat.
     * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
+    * `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.
     * `"multiple strikes"` Indicates that the issued command is going to cause more than one strike, so should disable the internal strike tracker in order to avoid flooding the chat with `"VoteNay Module {id} got a strike! +1 strike to {Nickname}"` for as many strikes as will be awarded.
     * `"autosolve"` can be used to automatically solve the module, as if it threw an exception while solving.
     * `"detonate"` can be used to explode the bomb instantly.
@@ -55,6 +56,11 @@ This implementation option will allow you to do the following:
 You could also interact directly with your own `KMSelectable` objects without passing them through to *TP:KTaNE*.
 
 Be aware that the coroutine should `yield return` something if the command given is valid and should interact with the module in some way; doing nothing may cause *TP:KTaNE* to misinterpret the response as an *ignore command* response. You can `yield return` anything you want to achieve this, so long as it isn't a special case like above.
+
+If you wish to send something to chat without focusing the module, then yield return one of the following commands as the VERY first yield return.  The command will stop being processed after this yield return.
+    * `"sendtochat {message}"` Send a message directly to twitch chat.
+    * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
+    * `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.
 
 Also, be aware that *TP:KTaNE* plays the commands out in a single-queue and doesn't dispatch the actions simultaneously. To this fact, ensure that your command response doesn't halt the coroutine excessively, unless the module's design explicitly infers this style of behaviour (like releasing a button on a specific condition).
 
