@@ -59,9 +59,9 @@ Be aware that the coroutine should `yield return` something if the command given
 
 If you wish to send something to chat without focusing the module, then yield return one of the following commands as the VERY first yield return.  The command will stop being processed after this yield return. If you need to send more than one line, break up the lines using `"\n"`.
 
-    * `"sendtochat {message}"` Send a message directly to twitch chat.
-    * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
-    * `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.
+* `"sendtochat {message}"` Send a message directly to twitch chat.
+* `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
+* `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.
 
 Also, be aware that *TP:KTaNE* plays the commands out in a single-queue and doesn't dispatch the actions simultaneously. To this fact, ensure that your command response doesn't halt the coroutine excessively, unless the module's design explicitly infers this style of behaviour (like releasing a button on a specific condition).
 
