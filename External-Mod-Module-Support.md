@@ -61,13 +61,17 @@ Also, be aware that *TP:KTaNE* plays the commands out in a single-queue and does
 ## Additional Implementation Tasks
 All of the tasks mentioned below are purely optional, but allow for a richer user-to-module interaction. Again, these can be public or non-public.
 
+    void TwitchHandleForcedSolve();
+
+Declaring this function allows you to know that a twitch plays admin has decided to force-solve the module, so that you can put the modules final state into the desired state you want to present, when the module is solved.  If your module has any variables that souvenir checks, you MUST make sure souvenir won't count this module instance.  Finally, you must do a HandlePass(), and ensure the module gains no strikes whatsoever. In the case of a needy module, either keep its timer at 99 seconds, or HandlePass() on activate every time, depending on the specific nature of the needy.  If the twitch plays admin does ANOTHER !# solve or !solvebomb on the module, it will be forcibly solved and ALL co-routines within the module forcibly stopped.  (This method cannot be static)
+
     bool TwitchShouldCancelCommand;
 
 Declaring this field is a way for the *Advanced Implementation* to be notified that it should cancel command processing.  If you define this and see in the code that the value of the field is set to true, then stop processing the command, clean up, then do a `yield return "cancelled"` to acknowledge the cancel.
 
     string TwitchManualCode;
 
-Declaring this field allows you to specify the manual that is looked up on [The Manual Repository](https://ktane.timwi.de) when `!{id} manual` is entered into chat.
+Declaring this field allows you to specify the manual that is looked up on [The Manual Repository](https://ktane.timwi.de) when `!{id} manual` is entered into chat. 
 
     string TwitchHelpMessage;
 
@@ -81,7 +85,7 @@ Declaring this field lets twitch plays know that this module possibly Generates 
 
 Declaring this field lets allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not.
 
-## Examples
+## Example ProcessTwitchCommand(string command)
 
 ### Easy/Simple Option
 *Semaphore* test code:
@@ -237,3 +241,41 @@ Declaring this field lets allows for twitch plays to inform the module that the 
             OnPress(btn);
         }
     }
+
+## Example TwitchForcedSolve()
+*Forget me not*
+
+    public IEnumerator HandleForcedSolve()
+    {
+        int progress = (from x in BombInfo.GetSolvedModuleNames()
+            where !AdvancedMemory.ignoredModules.Contains(x)
+            select x).Count<string>();
+        while(progress < Solution.Length)
+        {
+            yield return new WaitForSeconds(0.1f);
+            progress = (from x in BombInfo.GetSolvedModuleNames()
+                where !AdvancedMemory.ignoredModules.Contains(x)
+                select x).Count<string>();
+        }
+        while(Position < Solution.Length)
+        {
+            Handle(Solution[Position]);
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
+
+    public void TwitchHandleForcedSolve()
+    {
+        StartCoroutine(HandleForcedSolve());
+    }
+
+*The Swan*
+
+    void TwitchHandleForcedSolve()
+    {
+        //For cases where Twitch plays admins do !<id> solve on the module.
+        if (solved) return;
+        systemResetCounter = -1;  //Just in case souvenir asks how many resets in the future. Set to zero for this case.
+        StartCoroutine(failsafe());
+    }
+
