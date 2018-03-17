@@ -45,6 +45,8 @@ This implementation option will allow you to do the following:
     * `"autosolve"` can be used to automatically solve the module, as if it threw an exception while solving.
     * `"detonate"` can be used to explode the bomb instantly.
     * `"waiting music"` can be used to play the waiting music if a command will take long to finish.
+    * `"end waiting music"` can be used to stop the waiting music mid-command.
+    * `"toggle waiting music"` can be used to toggle the waiting music on and off mid-command
     * `"hide camera"` can be used to hide the heads-up display and cameras while doing quaternion rotations, if it is expected that the camera/hud will get in the way.
 * A `Quaternion` object to change the orientation of the bomb; this is only useful for very specific scenarios that require re-orientation of the bomb to inspect the module (e.g. Perspective Pegs, Rubik's Cube)
 * A `Quaternion[]` object to change the orientation of the bomb, and the camera side view.  This object should have two Quaternions in it.  One is the form of (Quaternion.Euler(x,0,0) * Quaternion.Euler(0,y,0) * (Quaternion.Euler(0,0,z)), and the second one in the form of Quaternion.Euler(x,y,z) The former is for the Bomb, the latter for the camera side view.).
