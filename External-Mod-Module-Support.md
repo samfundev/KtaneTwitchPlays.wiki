@@ -75,6 +75,10 @@ Declaring this field allows you to specify the help message displaying examples 
 
 Declaring this field lets twitch plays know that this module possibly Generates custom rules based off of the Vanilla Rule Modifier seed, depending on whether it is currently true or not.  If it is true, then the `!{id} manual` command will link to the correct manual for the seed the bomb is currently on.
 
+    bool TwitchZenMode;
+
+Declaring this field lets allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not.
+
 ## Examples
 
 ### Easy/Simple Option
