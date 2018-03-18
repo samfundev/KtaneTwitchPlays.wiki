@@ -1,6 +1,7 @@
 ## Information
 * [[Home]]
 * [[Latest Build]]
+* [[How to build]]
 
 ## Help
 * [[Setup]]
