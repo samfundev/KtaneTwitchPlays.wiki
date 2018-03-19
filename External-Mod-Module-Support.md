@@ -11,6 +11,8 @@ Depending on the value of the command, return back either:
 * an array of `KMSelectable` objects to interact with, in the order they should be interacted with
 * `null`, to indicate that nothing should happen (i.e. ignore the command)
 
+If there is an error in the command that you wish to tell the users, throw a `System.FormatException(<error message>)`.
+
 If at any point a `KMSelectable` interaction will cause a strike, *TP:KTaNE* will stop execution of the given `KMSelectable` objects mid-way automatically; you don't have to worry about this in your implementation. Also note that this method will not be invoked if the module is solved either.
 
 **Do not** implement this option if:
