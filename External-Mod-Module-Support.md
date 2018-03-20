@@ -45,8 +45,8 @@ This implementation option will allow you to do the following:
     * `"sendtochat {message}"` Send a message directly to twitch chat.
     * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
     * `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.
-    * `"multiple strikes"` Indicates that the issued command is going to cause more than one strike, so should disable the internal strike tracker in order to avoid flooding the chat with `"VoteNay Module {id} got a strike! +1 strike to {Nickname}"` for as many strikes as will be awarded.
-    * `"end multiple strikes"` Indicates that the strike tracker should be enabled.  If any strikes were issued during the time it was disabled, they will be awarded and the routine stopped at that point, otherwise, it will just cancel the `"VoteNay Module {id} got 0 strikes! +0 strike to {Nickname}"` message that would otherwise be posted.
+    * `"multiple strikes"` Indicates that the issued command is going to cause more than one strike, so should disable the internal strike tracker in order to avoid flooding the chat with `"VoteNay Module {id} got a strike! +1 strike to {Nickname}"` for as many strikes as will be awarded. This also disables the internal solve tracker as well. This allows for sending additional messages or continue processing commands regardless of the solve/strike state.
+    * `"end multiple strikes"` Indicates that the strike tracker should be enabled.  If any strikes were issued during the time it was disabled, they will be awarded and the routine stopped at that point, otherwise, it will just cancel the `"VoteNay Module {id} got 0 strikes! +0 strike to {Nickname}"` message that would otherwise be posted. Likewise, if the module was solved at the time this command is issued, the processing will be stopped as of that point as well.
     * `"autosolve"` can be used to automatically solve the module, as if it threw an exception while solving.
     * `"detonate"` can be used to explode the bomb instantly.
     * `"waiting music"` can be used to play the waiting music if a command will take long to finish.
