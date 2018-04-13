@@ -48,7 +48,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `notes<n>append <string>` - Appends `<string>` to the note's message.
 * `notes<n>clear` - Clears the specified notes message.
 * `unclaimed` - List some modules that are not claimed by other users.
-* `end zenmode` - Detonates the current Zen Mode bomb.
+* `bomb endzenmode` - Detonates the current Zen Mode bomb.
 
 
 ### General Commands Only Available In The Setup Room
