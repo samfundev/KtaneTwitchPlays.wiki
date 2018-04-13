@@ -6,8 +6,11 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * General Commands are preceded are preceded by `!`. For example, to display the edgework message, type `!edgework`.
 
 ### Module Commands
-* `claim` - Claim a module so that only you can give it commands. Reverse this by using the `unclaim` command.
+* `claim` - Claim a module so that only you can give it commands.
+* `unclaim` - Use the ID of a currently claimed module to remove it from your claims.
+* `unclaim all` - Unclaim all modules you currently have claimed. 
 * `claimany` - Claim a random module on the bomb. This command excludes Forget Me Not, Forget Everything, Turn The Key, Turn The Keys and Souvenir modules. These cannot be claimed by this command.
+* `claimall` - Adds every module on the bomb to a hidden claim queue. Whenever your currently claimed modules are below the maximum limit, a new module from the list is added to your claims.
 * `help` - Show information on the module including the manual and what commands you can give to interact with the module.
 * `player` - Show the person who claimed the module.
 * `queue flip` - Flip the bomb when the module is solved. Can be reversed by doing `!<id> cancel bomb flip`.
