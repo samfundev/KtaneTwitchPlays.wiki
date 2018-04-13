@@ -7,6 +7,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 
 ### Module Commands
 * `claim` - Claim a module so that only you can give it commands. Reverse this by using the `unclaim` command.
+* `claimany` - Claim a random module on the bomb. This command excludes Forget Me Not, Forget Everything, Turn The Key, Turn The Keys and Souvenir modules. These cannot be claimed by this command.
 * `help` - Show information on the module including the manual and what commands you can give to interact with the module.
 * `player` - Show the person who claimed the module.
 * `queue flip` - Flip the bomb when the module is solved. Can be reversed by doing `!<id> cancel bomb flip`.
@@ -33,6 +34,8 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
   * `enable <profile-name>` - Enable a profile.
   * `enabled` - List enabled profiles.
   * `list` - List all profiles that can be enabled/disabled.
+* `timemode` - Enables/disables Time Mode.
+* `zenmode` - Enables/disables Zen Mode.
 
 ### General Commands Only Available When Defusing
 * `claims` - Display a list of the modules you've got claimed.
@@ -42,6 +45,8 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `notes<n>append <string>` - Appends `<string>` to the note's message.
 * `notes<n>clear` - Clears the specified notes message.
 * `unclaimed` - List some modules that are not claimed by other users.
+* `end zenmode` - Detonates the current Zen Mode bomb.
+
 
 ### General Commands Only Available In The Setup Room
 * `back` - Go back to the setup room.
