@@ -72,9 +72,13 @@ Also, be aware that *TP:KTaNE* plays the commands out in a single-queue and does
 ## Additional Implementation Tasks
 All of the tasks mentioned below are purely optional, but allow for a richer user-to-module interaction. Again, these can be public or non-public.
 
-    void TwitchHandleForcedSolve();
+    void TwitchHandleForcedSolve();    
 
 Declaring this function allows you to know that a twitch plays admin has decided to force-solve the module, so that you can put the modules final state into the desired state you want to present, when the module is solved.  If your module has any variables that souvenir checks, you MUST make sure souvenir won't count this module instance.  Finally, you must do a HandlePass(), and ensure the module gains no strikes whatsoever. In the case of a needy module, either keep its timer at 99 seconds, or HandlePass() on activate every time, depending on the specific nature of the needy.  If the twitch plays admin does ANOTHER !# solve or !solvebomb on the module, it will be forcibly solved and ALL co-routines within the module forcibly stopped.  (This method cannot be static)
+
+    IEnumerator TwitchHandleForcedSolve();
+
+This version of TwitchHandleForcedSolve() allows the module to be be added into the forced solve queue.  If you wish to pass the turn on to another module in the queue, for example, you have a long wait, `yield return true;`.  You cannot have both types of TwitchHandleForcedSolve() in your code.
 
     bool TwitchShouldCancelCommand;
 
