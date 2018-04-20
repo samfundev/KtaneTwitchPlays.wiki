@@ -100,6 +100,10 @@ Declaring this field lets twitch plays know that this module possibly Generates 
 
 Declaring this field lets allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not.
 
+    List<KMBombModule> TwitchAbandonModule;
+
+Declaring this field allows for twitch plays to let the module know that it should stop processing whatever module appears in this list.  Currently, the only module that uses this capability is Souvenir.
+
 ## Example ProcessTwitchCommand(string command)
 
 ### Easy/Simple Option
