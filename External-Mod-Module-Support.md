@@ -8,7 +8,7 @@ This option is useful for issuing a simple sequence of `KMSelectable` object int
     }
 
 Depending on the value of the command, return back either:
-* an array of `KMSelectable` objects to interact with, in the order they should be interacted with
+* an array of `KMSelectable` objects to interact with, in the order they should be interacted with (NOTE: you can also return a `List<KMSelectable>` or an `IEnumerable<KMSelectable>`)
 * `null`, to indicate that nothing should happen (i.e. ignore the command)
 
 If there is an error in the command that you wish to tell the users, throw a `System.FormatException(<error message>)`.
