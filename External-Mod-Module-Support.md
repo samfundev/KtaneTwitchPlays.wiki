@@ -187,7 +187,7 @@ Declaring this field allows for twitch plays to let the module know that it shou
         }
     }
 
-*Monsplde, Fight!* Test code:
+*Monsplode, Fight!* Test code:
 
     //In the header portion of your project, include this item, then hook it up in the prefab.
     public KMBombInfo Info;
@@ -266,7 +266,7 @@ Declaring this field allows for twitch plays to let the module know that it shou
     }
 
 ## Example TwitchForcedSolve()
-*Forget me not*
+*Forget Me Not*
 
     public IEnumerator HandleForcedSolve()
     {
