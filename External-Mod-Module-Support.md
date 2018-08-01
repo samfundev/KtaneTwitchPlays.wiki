@@ -102,7 +102,11 @@ Declaring this field lets twitch plays know that this module possibly Generates 
 
     bool TwitchZenMode;
 
-Declaring this field lets allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not.
+Declaring this field allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not.
+
+    bool TwitchPlaysActive;
+
+Declaring this field allows for twitch plays to inform the module that it is currently active, this is for modules that need to display different items, or use different rules if twitch plays is active.
 
     List<KMBombModule> TwitchAbandonModule;
 
