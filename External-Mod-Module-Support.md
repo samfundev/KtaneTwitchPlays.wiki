@@ -72,6 +72,10 @@ Also, be aware that *TP:KTaNE* plays the commands out in a single-queue and does
 ## Additional Implementation Tasks
 All of the tasks mentioned below are purely optional, but allow for a richer user-to-module interaction. Again, these can be public or non-public.
 
+    bool TwitchPlaysActive;
+
+Declaring this field allows for twitch plays to inform the module that it is currently active, this is for modules that need to display different items, or use different rules if twitch plays is active.
+
     void TwitchHandleForcedSolve();    
 
 Declaring this function allows you to know that a twitch plays admin has decided to force-solve the module, so that you can put the modules final state into the desired state you want to present, when the module is solved. Finally, you must do a HandlePass(), and ensure the module gains no strikes whatsoever. In the case of a needy module, either keep its timer at 99 seconds, or HandlePass() on activate every time, depending on the specific nature of the needy.  If the twitch plays admin does ANOTHER !# solve or !solvebomb on the module, it will be forcibly solved and ALL co-routines within the module forcibly stopped.  (This method cannot be static)
@@ -103,10 +107,6 @@ Declaring this field lets twitch plays know that this module possibly Generates 
     bool TwitchZenMode;
 
 Declaring this field allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not.
-
-    bool TwitchPlaysActive;
-
-Declaring this field allows for twitch plays to inform the module that it is currently active, this is for modules that need to display different items, or use different rules if twitch plays is active.
 
     List<KMBombModule> TwitchAbandonModule;
 
