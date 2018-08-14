@@ -104,11 +104,11 @@ Declaring this field allows you to specify which commands are valid for the modu
 
 Declaring this field lets twitch plays know that this module possibly Generates custom rules based off of the Vanilla Rule Modifier seed, depending on whether it is currently true or not.  If it is true, then the `!{id} manual` command will link to the correct manual for the seed the bomb is currently on.
 
-    bool TwitchZenMode;
+    bool ZenModeActive;
 
 Declaring this field allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not.
 
-    bool TwitchTimeMode;
+    bool TimeModeActive;
 
 Declaring this field allows for twitch plays to inform the module that the bomb is in Time Mode, where solves change the timer, this is useful for modules that use the timer's value.
 
