@@ -76,9 +76,11 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 
 * `run <size> <distribution>` - Run a bomb with a `<size>` and `<distribution>`. Common sizes are 23, 31, 49, 71, and 101. Available distributions:
   * `vanilla` - Vanilla = 100%, Modded = 0%
+  * `extralight` - Vanilla = 90%, Modded = 10%
   * `light` - Vanilla = 80%, Modded = 20%
   * `mixedlight` - Vanilla = 67%, Modded = 33%
   * `mixed` - Vanilla = 50%, Modded = 50%
   * `mixedheavy` - Vanilla = 33%, Modded = 67%
   * `heavy` - Vanilla = 20%, Modded = 80%
+  * `extraheavy` - Vanilla = 10%, Modded = 90%
   * `mods` - Vanilla = 0%, Modded = 100%
