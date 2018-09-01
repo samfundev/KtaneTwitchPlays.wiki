@@ -96,6 +96,10 @@ Declaring this field allows you to specify the manual that is looked up on [The 
 
 Declaring this field allows you to specify the help message displaying examples of how to input the command, when `!{id} help` is entered into chat. Use the `{0}` string token to denote where the module's ID should be inserted into the help text.
 
+    int TwitchModuleScore;
+
+Declaring this field allows you to specify the amount of points the player that solved the module gets when the module has been solved.
+
     string[] TwitchValidCommands;
 
 Declaring this field allows you to specify which commands are valid for the module via regex.  You can choose to make an all-encompassing regex, or you can create a multiple regex strings, each specifying a subset of valid commands.  If this is specified, then ANY command that does NOT pass at least one of the regex checks specified here will NOT be passed to the module, period.
