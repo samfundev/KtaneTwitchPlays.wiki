@@ -53,6 +53,7 @@ This implementation option will allow you to do the following:
     * `"end waiting music"` can be used to stop the waiting music mid-command.
     * `"toggle waiting music"` can be used to toggle the waiting music on and off mid-command
     * `"hide camera"` can be used to hide the heads-up display and cameras while doing quaternion rotations, if it is expected that the camera/hud will get in the way.
+    * `"skiptime [seconds]"` can be used to try advancing the clock to the specified time.  You must put the full time you wish to skip to, and this time either needs to be less than the current time, if in normal/time mode, or greater than the current time, if in zen mode.  Example, if you wanted to set the clock to 5:24,  then you do `"skiptime 324"` or `"skiptime 5:24"`.  You can target partway through the seconds, such as `"skiptime 45.28"`, which would then set the clock to 45.28, provided that time has NOT gone by already.   You must also declare the "TwitchPlaysSkipTimeAllowed" bool, and set it to true, for this function to work.
 * A `Quaternion` object to change the orientation of the bomb; this is only useful for very specific scenarios that require re-orientation of the bomb to inspect the module (e.g. Perspective Pegs, Rubik's Cube)
 * A `Quaternion[]` object to change the orientation of the bomb, and the camera side view.  This object should have two Quaternions in it.  One is the form of (Quaternion.Euler(x,0,0) * Quaternion.Euler(0,y,0) * (Quaternion.Euler(0,0,z)), and the second one in the form of Quaternion.Euler(x,y,z) The former is for the Bomb, the latter for the camera side view.).
 * A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the module name.
@@ -119,6 +120,10 @@ Declaring this field allows for twitch plays to inform the module that the bomb 
     List<KMBombModule> TwitchAbandonModule;
 
 Declaring this field allows for twitch plays to let the module know that it should stop processing whatever module appears in this list.  Currently, the only module that uses this capability is Souvenir.
+
+    bool TwitchPlaysSkipTimeAllowed = true;
+
+Declaring this field as true allows for the timer to be skipped when the module it is in, as well as any other modules that would like to skip time, are the only unsolved modules left on the bomb.  (Note, you don't have to use the yield return `"skiptime [seconds]"` option, if you wish to allow other modules such as turn the key to be solved despite your module being unsolved.
 
 ## Example ProcessTwitchCommand(string command)
 
