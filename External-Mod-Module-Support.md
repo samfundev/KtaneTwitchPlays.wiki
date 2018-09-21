@@ -38,31 +38,31 @@ This implementation option will allow you to do the following:
     * `"solve"` indicates that this command will solve the module at some later point; all this does is tell *Twitch Plays* to attribute the solve to the author of this command
     * `"unsubmittablepenalty"` indicates that the command couldn't submit an answer and **should only be used to prevent users from guessing the answer**. This should not be used if an answer could never be submittable for a module.
     * `"strikemessage {message}"` allows you to tell the user why they got a strike if it isn't clear
-    * `"trycancel [message]"` indicates that this command is allowed to be cancelled at the given time of the yield.  Just know that you won't be able to clean up if you do your cancel this way, and there is a pending !cancel or !stop. `[message]` is optional, but if specified, gets pasted to chat when the command in cancelled.
-    * `"trywaitcancel {time} [mesage]"` indicates that any time during the next `{time}` seconds, the command may cancel.  Like `"trycancel"`, you won't be able to clean up if you cancel this way. Also like `"trycancel"`, `"[message]"` is optional.
+    * `"trycancel [message]"` indicates that this command is allowed to be cancelled at the given time of the yield. Just know that you won't be able to clean up if you do your cancel this way, and there is a pending !cancel or !stop. `[message]` is optional, but if specified, gets pasted to chat when the command in cancelled.
+    * `"trywaitcancel {time} [mesage]"` indicates that any time during the next `{time}` seconds, the command may cancel. Like `"trycancel"`, you won't be able to clean up if you cancel this way. Also like `"trycancel"`, `"[message]"` is optional.
     * `"trycancelsequence"` - Indicates that the `KMSelectable[]` sequence that follows this command should be cancelled if a `"!cancel"` or `"!stop"` is issued mid-way through that sequence.
     * `"cancelled"` indicates that you have stopped processing the command in response to the `TwitchShouldCancelCommand` bool being set to true.
     * `"sendtochat {message}"` Send a message directly to twitch chat.
     * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
     * `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.
     * `"multiple strikes"` Indicates that the issued command is going to cause more than one strike, so should disable the internal strike tracker in order to avoid flooding the chat with `"VoteNay Module {id} got a strike! +1 strike to {Nickname}"` for as many strikes as will be awarded. This also disables the internal solve tracker as well. This allows for sending additional messages or continue processing commands regardless of the solve/strike state.
-    * `"end multiple strikes"` Indicates that the strike tracker should be enabled.  If any strikes were issued during the time it was disabled, they will be awarded and the routine stopped at that point, otherwise, it will just cancel the `"VoteNay Module {id} got 0 strikes! +0 strike to {Nickname}"` message that would otherwise be posted. Likewise, if the module was solved at the time this command is issued, the processing will be stopped as of that point as well.
+    * `"end multiple strikes"` Indicates that the strike tracker should be enabled. If any strikes were issued during the time it was disabled, they will be awarded and the routine stopped at that point, otherwise, it will just cancel the `"VoteNay Module {id} got 0 strikes! +0 strike to {Nickname}"` message that would otherwise be posted. Likewise, if the module was solved at the time this command is issued, the processing will be stopped as of that point as well.
     * `"autosolve"` can be used to automatically solve the module, as if it threw an exception while solving.
     * `"detonate"` can be used to explode the bomb instantly.
     * `"waiting music"` can be used to play the waiting music if a command will take long to finish.
     * `"end waiting music"` can be used to stop the waiting music mid-command.
     * `"toggle waiting music"` can be used to toggle the waiting music on and off mid-command
     * `"hide camera"` can be used to hide the heads-up display and cameras while doing quaternion rotations, if it is expected that the camera/hud will get in the way.
-    * `"skiptime [seconds]"` can be used to try advancing the clock to the specified time.  You must put the full time you wish to skip to, and this time either needs to be less than the current time, if in normal/time mode, or greater than the current time, if in zen mode.  Example, if you wanted to set the clock to 5:24,  then you do `"skiptime 324"` or `"skiptime 5:24"`.  You can target partway through the seconds, such as `"skiptime 45.28"`, which would then set the clock to 45.28, provided that time has NOT gone by already.   You must also declare the "TwitchPlaysSkipTimeAllowed" bool, and set it to true, for this function to work.
+    * `"skiptime [seconds]"` can be used to try advancing the clock to the specified time. You must put the full time you wish to skip to, and this time either needs to be less than the current time, if in normal/time mode, or greater than the current time, if in zen mode. Example, if you wanted to set the clock to 5:24,  then you do `"skiptime 324"` or `"skiptime 5:24"`. You can target partway through the seconds, such as `"skiptime 45.28"`, which would then set the clock to 45.28, provided that time has NOT gone by already. You must also declare the "TwitchPlaysSkipTimeAllowed" bool, and set it to true, for this function to work.
 * A `Quaternion` object to change the orientation of the bomb; this is only useful for very specific scenarios that require re-orientation of the bomb to inspect the module (e.g. Perspective Pegs, Rubik's Cube)
-* A `Quaternion[]` object to change the orientation of the bomb, and the camera side view.  This object should have two Quaternions in it.  One is the form of (Quaternion.Euler(x,0,0) * Quaternion.Euler(0,y,0) * (Quaternion.Euler(0,0,z)), and the second one in the form of Quaternion.Euler(x,y,z) The former is for the Bomb, the latter for the camera side view.).
+* A `Quaternion[]` object to change the orientation of the bomb, and the camera side view. This object should have two Quaternions in it. One is the form of (Quaternion.Euler(x,0,0) * Quaternion.Euler(0,y,0) * (Quaternion.Euler(0,0,z)), and the second one in the form of Quaternion.Euler(x,y,z) The former is for the Bomb, the latter for the camera side view.).
 * A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the module name.
 
 You could also interact directly with your own `KMSelectable` objects without passing them through to *TP:KTaNE*.
 
 Be aware that the coroutine should `yield return` something if the command given is valid and should interact with the module in some way; doing nothing may cause *TP:KTaNE* to misinterpret the response as an *ignore command* response. You can `yield return` anything you want to achieve this, so long as it isn't a special case like above.
 
-If you wish to send something to chat without focusing the module, then yield return one of the following commands as the VERY first yield return.  The command will stop being processed after this yield return. If you need to send more than one line, break up the lines using `"\n"`.
+If you wish to send something to chat without focusing the module, then yield return one of the following commands as the VERY first yield return. The command will stop being processed after this yield return. If you need to send more than one line, break up the lines using `"\n"`.
 
 * `"sendtochat {message}"` Send a message directly to twitch chat.
 * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
@@ -79,15 +79,15 @@ Declaring this field allows for twitch plays to inform the module that it is cur
 
     void TwitchHandleForcedSolve();    
 
-Declaring this function allows you to know that a twitch plays admin has decided to force-solve the module, so that you can put the modules final state into the desired state you want to present, when the module is solved. Finally, you must do a HandlePass(), and ensure the module gains no strikes whatsoever. In the case of a needy module, either keep its timer at 99 seconds, or HandlePass() on activate every time, depending on the specific nature of the needy.  If the twitch plays admin does ANOTHER !# solve or !solvebomb on the module, it will be forcibly solved and ALL co-routines within the module forcibly stopped.  (This method cannot be static)
+Declaring this function allows you to know that a twitch plays admin has decided to force-solve the module, so that you can put the modules final state into the desired state you want to present, when the module is solved. Finally, you must do a HandlePass(), and ensure the module gains no strikes whatsoever. In the case of a needy module, either keep its timer at 99 seconds, or HandlePass() on activate every time, depending on the specific nature of the needy. If the twitch plays admin does ANOTHER !# solve or !solvebomb on the module, it will be forcibly solved and ALL co-routines within the module forcibly stopped. (This method cannot be static)
 
     IEnumerator TwitchHandleForcedSolve();
 
-This version of TwitchHandleForcedSolve() allows the module to be be added into the forced solve queue.  If you wish to pass the turn on to another module in the queue, for example, you have a long wait, `yield return true;`.  You cannot have both types of TwitchHandleForcedSolve() in your code.
+This version of TwitchHandleForcedSolve() allows the module to be be added into the forced solve queue. If you wish to pass the turn on to another module in the queue, for example, you have a long wait, `yield return true;`. You cannot have both types of TwitchHandleForcedSolve() in your code.
 
     bool TwitchShouldCancelCommand;
 
-Declaring this field is a way for the *Advanced Implementation* to be notified that it should cancel command processing.  If you define this and see in the code that the value of the field is set to true, then stop processing the command, clean up, then do a `yield return "cancelled"` to acknowledge the cancel.
+Declaring this field is a way for the *Advanced Implementation* to be notified that it should cancel command processing. If you define this and see in the code that the value of the field is set to true, then stop processing the command, clean up, then do a `yield return "cancelled"` to acknowledge the cancel.
 
     string TwitchManualCode;
 
@@ -107,11 +107,11 @@ Declaring this field allows you to specify the amount of points the player gaine
 
     string[] TwitchValidCommands;
 
-Declaring this field allows you to specify which commands are valid for the module via regex.  You can choose to make an all-encompassing regex, or you can create a multiple regex strings, each specifying a subset of valid commands.  If this is specified, then ANY command that does NOT pass at least one of the regex checks specified here will NOT be passed to the module, period.
+Declaring this field allows you to specify which commands are valid for the module via regex. You can choose to make an all-encompassing regex, or you can create a multiple regex strings, each specifying a subset of valid commands. If this is specified, then ANY command that does NOT pass at least one of the regex checks specified here will NOT be passed to the module, period.
 
     bool UsesVanillaRuleModifierAPI;
 
-Declaring this field lets twitch plays know that this module possibly Generates custom rules based off of the Vanilla Rule Modifier seed, depending on whether it is currently true or not.  If it is true, then the `!{id} manual` command will link to the correct manual for the seed the bomb is currently on.
+Declaring this field lets twitch plays know that this module possibly Generates custom rules based off of the Vanilla Rule Modifier seed, depending on whether it is currently true or not. If it is true, then the `!{id} manual` command will link to the correct manual for the seed the bomb is currently on.
 
     bool ZenModeActive;
 
@@ -123,18 +123,18 @@ Declaring this field allows for twitch plays to inform the module that the bomb 
 
     List<KMBombModule> TwitchAbandonModule;
 
-Declaring this field allows for twitch plays to let the module know that it should stop processing whatever module appears in this list.  Currently, the only module that uses this capability is Souvenir.
+Declaring this field allows for twitch plays to let the module know that it should stop processing whatever module appears in this list. Currently, the only module that uses this capability is Souvenir.
 
     bool TwitchPlaysSkipTimeAllowed = true;
 
-Declaring this field as true allows for the timer to be skipped when the module it is in, as well as any other modules that would like to skip time, are the only unsolved modules left on the bomb.  (Note, you don't have to use the yield return `"skiptime [seconds]"` option, if you wish to allow other modules such as turn the key to be solved despite your module being unsolved.
+Declaring this field as true allows for the timer to be skipped when the module it is in, as well as any other modules that would like to skip time, are the only unsolved modules left on the bomb. (Note, you don't have to use the yield return `"skiptime [seconds]"` option, if you wish to allow other modules such as turn the key to be solved despite your module being unsolved.
 
 ## Example ProcessTwitchCommand(string command)
 
 ### Easy/Simple Option
 *Semaphore* test code:
 
-    public string TwitchHelpMessage = "Move to the next flag with !{0} move right or !{0} press right. Move to previous flag with !{0} move left or !{0} press left.  Submit with !{0} press ok.";
+    public string TwitchHelpMessage = "Move to the next flag with !{0} move right or !{0} press right. Move to previous flag with !{0} move left or !{0} press left. Submit with !{0} press ok.";
     public KMSelectable[] ProcessTwitchCommand(string command)
     {
         if (command.Equals("press left", StringComparison.InvariantCultureIgnoreCase) ||
