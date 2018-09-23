@@ -48,7 +48,8 @@ This implementation option will allow you to do the following:
     * `"multiple strikes"` Indicates that the issued command is going to cause more than one strike, so should disable the internal strike tracker in order to avoid flooding the chat with `"VoteNay Module {id} got a strike! +1 strike to {Nickname}"` for as many strikes as will be awarded. This also disables the internal solve tracker as well. This allows for sending additional messages or continue processing commands regardless of the solve/strike state.
     * `"end multiple strikes"` Indicates that the strike tracker should be enabled. If any strikes were issued during the time it was disabled, they will be awarded and the routine stopped at that point, otherwise, it will just cancel the `"VoteNay Module {id} got 0 strikes! +0 strike to {Nickname}"` message that would otherwise be posted. Likewise, if the module was solved at the time this command is issued, the processing will be stopped as of that point as well.
     * `"autosolve"` can be used to automatically solve the module, as if it threw an exception while solving.
-    * `"detonate"` can be used to explode the bomb instantly.
+    * `"detonate" [time] [message]` can be used to explode the bomb instantly. `time` is specified in number of seconds before the bomb explodes. (Note, sending another detonate command will auto-cancel the previous one on the same module if it hasn't happened already.).  `message` is the message to send to chat upon detonation.  Both of the parameters are optional.
+    * `"cancel detonate"` can be used to cancel a previously issued delayed detonation command on the same module.
     * `"waiting music"` can be used to play the waiting music if a command will take long to finish.
     * `"end waiting music"` can be used to stop the waiting music mid-command.
     * `"toggle waiting music"` can be used to toggle the waiting music on and off mid-command
