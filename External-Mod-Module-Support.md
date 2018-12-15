@@ -21,6 +21,8 @@ If at any point a `KMSelectable` interaction will cause a strike, *TP:KTaNE* wil
 * The module has a delay between the `KMSelectable` interaction and a strike/solve being awarded (like *Two Bits*, *Cheap Checkout*, *Simon Screams*)
 
 ## Advanced Implementation
+__PLEASE READ THE FULL INSTRUCTIONS FOR THIS, ESPECIALLY THE PART ABOUT__ `yield return`__ing SOMETHING TO INDICATE THE COMMAND IS VALID__
+
 This option allows for full flexibility of interaction, by asking you to implement a coroutine-like method. If you don't know how to write coroutines in Unity, I recommend reading up on the [Unity documentation](https://docs.unity3d.com/Manual/Coroutines.html) to better understand how coroutines work. The method should have the exact signature declared below (can be either public or non-public, but must be non-static):
 
     IEnumerator ProcessTwitchCommand(string command)
