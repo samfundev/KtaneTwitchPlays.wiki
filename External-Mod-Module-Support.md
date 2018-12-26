@@ -21,13 +21,17 @@ If at any point a `KMSelectable` interaction will cause a strike, *TP:KTaNE* wil
 * The module has a delay between the `KMSelectable` interaction and a strike/solve being awarded (like *Two Bits*, *Cheap Checkout*, *Simon Screams*)
 
 ## Advanced Implementation
-__PLEASE READ THE FULL INSTRUCTIONS FOR THIS, ESPECIALLY THE PART ABOUT__ `yield return`__ing SOMETHING TO INDICATE THE COMMAND IS VALID__
+__If you use this implementation you must read the next three paragraphs below as they contain crucial information.__
 
 This option allows for full flexibility of interaction, by asking you to implement a coroutine-like method. If you don't know how to write coroutines in Unity, I recommend reading up on the [Unity documentation](https://docs.unity3d.com/Manual/Coroutines.html) to better understand how coroutines work. The method should have the exact signature declared below (can be either public or non-public, but must be non-static):
 
     IEnumerator ProcessTwitchCommand(string command)
     {
     }
+
+The coroutine should `yield return` something to acknowledge that the command is valid. You can `yield return` anything as long as it's not one of the special `sendtochat` methods, which are explained near the bottom of this section. If nothing is returned *TP:KTaNE* will assume the command was invalid and tell the user.
+
+By default TP will attribute a solve or strike to whoever was interacting with the module. If you have a module with a delay between the interaction with the module and the solve/strike you need to use the `"solve"` / `"strike"` API that is explained below.
 
 This implementation option will allow you to do the following:
 * `yield break;` without `yield return`-ing something, to denote that nothing should happen (i.e. ignore the command)
@@ -62,8 +66,6 @@ This implementation option will allow you to do the following:
 * A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the module name.
 
 You could also interact directly with your own `KMSelectable` objects without passing them through to *TP:KTaNE*.
-
-Be aware that the coroutine should `yield return` something if the command given is valid and should interact with the module in some way; doing nothing may cause *TP:KTaNE* to misinterpret the response as an *ignore command* response. You can `yield return` anything you want to achieve this, so long as it isn't a special case like above.
 
 If you wish to send something to chat without focusing the module, then yield return one of the following commands as the VERY first yield return. The command will stop being processed after this yield return. If you need to send more than one line, break up the lines using `"\n"`.
 
