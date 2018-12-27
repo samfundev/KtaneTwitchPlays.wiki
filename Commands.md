@@ -61,7 +61,7 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
   * `mods only [on|off]` - Turn the Mods Only key.
   * `modules <number>` - Set the module count.
   * `start` - Start a freeplay bomb.
-  * `start <time> <modules> [hardcore] [needy] [vanilla|mods]` - Start a freeplay bomb with the requested characteristics.
+  * `start <time> time <modules> modules [hardcore] [needy] [vanilla|mods]` - Start a freeplay bomb with the requested characteristics.
   * `time <time>` - Set the bomb time.
 * `binder <command>` - Manipulate the bomb binder. Commands can be one of the following:
   * `drop` - Drop the bomb binder.
