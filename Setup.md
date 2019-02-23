@@ -4,7 +4,7 @@ Ensure that the version of *Keep Talking and Nobody Explodes* you are running is
 ### Non-Steam Installation
 Go-to [[Latest Build]] and download the latest release for the module.
 
-Inside the *.zip file will be a folder called `TwitchPlays`; drop that folder into the `<path>/<to>/Keep Talking and Nobody Explodes/mods` folder. (If the `mods` folder doesn't exist, create one for it).
+Inside the *.zip file will be a folder called `TwitchPlays`; drop that folder into the `Keep Talking and Nobody Explodes/mods` folder. Where the `Keep Talking and Nobody Explodes` folder is game installation. (If the `mods` folder doesn't exist, create one for it).
 
 ## Configuration
 Initially launch *KTaNE* with mods enabled. This will generate a template mod settings JSON file for *TP:KTaNE* in the user-data folder for *KTaNE*. Close *KTaNE* and open up the mod settings file.
