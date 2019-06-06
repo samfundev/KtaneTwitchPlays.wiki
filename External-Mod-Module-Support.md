@@ -45,7 +45,7 @@ This implementation option will allow you to do the following:
     * `"unsubmittablepenalty"` indicates that the command couldn't submit an answer and **should only be used to prevent users from guessing the answer**. This should not be used if an answer could never be submittable for a module.
     * `"strikemessage {message}"` allows you to tell the user why they got a strike if it isn't clear
     * `"trycancel [message]"` indicates that this command is allowed to be cancelled at the given time of the yield. Just know that you won't be able to clean up if you do your cancel this way, and there is a pending !cancel or !stop. `[message]` is optional, but if specified, gets pasted to chat when the command in cancelled.
-    * `"trywaitcancel {time} [mesage]"` indicates that any time during the next `{time}` seconds, the command may cancel. Like `"trycancel"`, you won't be able to clean up if you cancel this way. Also like `"trycancel"`, `"[message]"` is optional.
+    * `"trywaitcancel {time} [message]"` indicates that any time during the next `{time}` seconds, the command may cancel. Like `"trycancel"`, you won't be able to clean up if you cancel this way. Also like `"trycancel"`, `"[message]"` is optional.
     * `"trycancelsequence"` - Indicates that the `KMSelectable[]` sequence that follows this command should be cancelled if a `"!cancel"` or `"!stop"` is issued mid-way through that sequence.
     * `"cancelled"` indicates that you have stopped processing the command in response to the `TwitchShouldCancelCommand` bool being set to true.
     * `"sendtochat {message}"` Send a message directly to twitch chat.
