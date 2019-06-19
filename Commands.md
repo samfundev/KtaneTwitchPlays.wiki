@@ -49,7 +49,17 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `notes<n>clear` - Clears the specified notes message.
 * `unclaimed` - List some modules that are not claimed by other users.
 * `bomb endzenmode` - Detonates the current Zen Mode bomb.
-
+* `q <command>` - Adds the command `<command>` to TP's built in solve queue.
+* `q <#> solves <command>` - Adds the command `<command>` to TP's built in solve queue to be called at `<#>` solves.
+* `unq !<#>` - Removes the commands of module `<#>` from TP's built in solve queue. (Only removes commands from the queue added by the one who typed this command)
+* `unq <#> solves` - Removes the commands queued for `<#>` solves from TP's built in solve queue. (Only removes commands from the queue added by the one who typed this command)
+* `unqall` - Removes all commands queued for TP's built in solve queue. (Only removes commands from the queue added by the one who typed this command)
+* `call` - Calls the next command in TP's built in solve queue to be executed. (Recommended be used by whoever is in charge of module needing queue)
+* `call <#> solves` - Calls the next command in TP's built in solve queue to be executed if it was queued to be done at `<#>` solves. (Recommended be used by whoever is in charge of module needing queue)
+* `callall` - Calls all commands currently in TP's built in solve queue to be executed. (Recommended be used by whoever is in charge of module needing queue)
+* `listq` - Lists the commands currently queued in TP's built in solve queue.
+* `listq !<#>` - Lists the commands for module `<#>` queued in TP's built in solve queue.
+* `listq <#> solves` - Lists the commands for `<#>` solves queued in TP's built in solve queue.
 
 ### General Commands Only Available In The Setup Room
 * `back` - Go back to the setup room.
