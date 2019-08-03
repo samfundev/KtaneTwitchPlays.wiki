@@ -49,17 +49,18 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `notes<n>clear` - Clears the specified notes message.
 * `unclaimed` - List some modules that are not claimed by other users.
 * `bomb endzenmode` - Detonates the current Zen Mode bomb.
-* `q <command>` - Adds the command `<command>` to TP's built in solve queue.
-* `q <#> solves <command>` - Adds the command `<command>` to TP's built in solve queue to be called at `<#>` solves.
-* `unq !<#>` - Removes the commands of module `<#>` from TP's built in solve queue. (Only removes commands from the queue added by the one who typed this command)
-* `unq <#> solves` - Removes the commands queued for `<#>` solves from TP's built in solve queue. (Only removes commands from the queue added by the one who typed this command)
-* `unqall` - Removes all commands queued for TP's built in solve queue. (Only removes commands from the queue added by the one who typed this command)
-* `call` - Calls the next command in TP's built in solve queue to be executed. (Recommended be used by whoever is in charge of module needing queue)
-* `call <#> solves` - Calls the next command in TP's built in solve queue to be executed if it was queued to be done at `<#>` solves. (Recommended be used by whoever is in charge of module needing queue)
-* `callall` - Calls all commands currently in TP's built in solve queue to be executed. (Recommended be used by whoever is in charge of module needing queue)
-* `listq` - Lists the commands currently queued in TP's built in solve queue.
-* `listq !<#>` - Lists the commands for module `<#>` queued in TP's built in solve queue.
-* `listq <#> solves` - Lists the commands for `<#>` solves queued in TP's built in solve queue.
+* `q !<#> <command>` - Adds the command to the solve queue.
+* `q <name> !<#> <command>` - Adds the command to the solve queue and gives it a name.
+* `unq !<#>` - Removes your own commands for module `<#>` from the solve queue.
+* `unq <name>` - Removes the named command from the solve queue.
+* `unqall` - Removes all of your own commands from the solve queue.
+* `call` - Calls the next unnamed command in the solve queue to be executed. (Recommended be used by whoever is in charge of module needing queue)
+* `call <name>` - Calls the specified named command in the solve queue to be executed. (Recommended be used by whoever is in charge of module needing queue)
+* `callall` - Calls all commands currently in the solve queue to be executed. (Recommended be used by whoever is in charge of module needing queue)
+* `listq` - Lists your own commands currently queued in the solve queue.
+* `listq !<#>` - Lists your own commands for module `<#>` queued in the solve queue.
+* `listq <name>` - Shows the named command queued in the solve queue.
+* `listqall` - Lists everything in the solve queue.
 
 ### General Commands Only Available In The Setup Room
 * `back` - Go back to the setup room.
