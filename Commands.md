@@ -18,6 +18,8 @@ There are three kinds of commands: Module Commands, Bomb Commands, and General C
 * `take` - Request that a module be unclaimed. The person who currently has the module claimed has one minute to issue a `!<id> mine` command, to indicate that they are still working on the module.
 * `view` - Show the module on one of the side cameras. Reverse this by doing `!<id> view`. Certain modules can also be pinned by adding the additional argument `pin` to end of the command. Reverse the view command by doing `<id> unview`.
 * `claimview` - Combines `claim` and `view` into one command. Reverse the command with `<id> unclaimview`
+* `zoom [<time>] [<command>]` - expands the side camera into the middle of the screen for the specified time. The default is 2 seconds. A long delay can be cancelled with `!cancel`. You can chain this command with a module command and/or `tilt` to perform the action while zoomed, but you cannot specify both a time and module command. Example: `!<id> zoom cycle 1` for Passwords.
+* `tilt [u|d|l|r|<angle>] [<command>]` - tilts the view of the module to look at the specified side (downward side by default). Tilt diagonally by specifying two directions or an angle in degrees (0 shows the upward side).
 
 ### Bomb Commands
 * `drop` - Drops the bomb.
