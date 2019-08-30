@@ -13,8 +13,8 @@
 * [[Admin]]
 * [[Mod]]
 * [[Defuser]]
-* [[NoPoints]]
 * [[User]]
+* [[NoPoints]]
 
 ## Modding
 * [[External Mod Module Support]]
