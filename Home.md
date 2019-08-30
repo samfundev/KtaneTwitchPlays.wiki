@@ -1,1 +1,1 @@
-This wiki contains information about things you need to know about this version of Twitch Plays KTANE.
+This wiki contains information about things you need to know about this version of Twitch Plays KTANE. Please navigate using the sidebar for more information.
