@@ -1,1 +1,1 @@
-Defusers are ___always___ able to interact with any active bomb, even if Twitch Plays at large is otherwise disabled for others’ use.
+Defusers are players who are able to interact with Twitch Plays while whitelist is enabled.
