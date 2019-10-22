@@ -81,7 +81,7 @@ All of the tasks mentioned below are purely optional, but allow for a richer use
 
     bool TwitchPlaysActive;
 
-Declaring this field allows for twitch plays to inform the module that it is currently active, this is for modules that need to display different items, or use different rules if twitch plays is active.
+Declaring this field allows for twitch plays to inform the module that it is currently active, this is for modules that need to display different items, or use different rules if twitch plays is active. This field is set is `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
 
     void TwitchHandleForcedSolve();    
 
@@ -109,11 +109,11 @@ Declaring this field allows you to specify the amount of points the player that 
 
     bool ZenModeActive;
 
-Declaring this field allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not.
+Declaring this field allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not. This field is set is `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
 
     bool TimeModeActive;
 
-Declaring this field allows for twitch plays to inform the module that the bomb is in Time Mode, where solves change the timer, this is useful for modules that use the timer's value.
+Declaring this field allows for twitch plays to inform the module that the bomb is in Time Mode, where solves change the timer, this is useful for modules that use the timer's value. This field is set is `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
 
     List<KMBombModule> TwitchAbandonModule;
 
