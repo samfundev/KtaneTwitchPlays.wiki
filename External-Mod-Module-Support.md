@@ -72,6 +72,8 @@ This implementation option will allow you to do the following:
 * A `Quaternion[]` object to change the orientation of the bomb, and the camera side view. This object should have two Quaternions in it. One is the form of (Quaternion.Euler(x,0,0) * Quaternion.Euler(0,y,0) * (Quaternion.Euler(0,0,z)), and the second one in the form of Quaternion.Euler(x,y,z) The former is for the Bomb, the latter for the camera side view.).
 * A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the module name.
 
+`sendtochat`, `sendtochaterror`, `senddelayedmessage` and `strikemessage` allows you to include the user's name and the module's code by using `{0}` and `{1}` respectively. Example: `sendtochat {0}, !{1} command` could send to chat `samfun123, !1 command`.
+
 If you wish to send something to chat without focusing the module, then yield return one of the following commands as the VERY first yield return. The command will stop being processed after this yield return. If you need to send more than one line, break up the lines using `"\n"`.
 
 * `"sendtochat {message}"` Send a message directly to twitch chat.
