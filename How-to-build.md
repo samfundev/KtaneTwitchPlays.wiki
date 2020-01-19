@@ -7,7 +7,7 @@ To build TP:KTANE you need to:
 	1. Open the project TwitchPlaysAssembly project in Visual Studio
 	2. Build the DLL using Release mode
     3. Wait until the project is finished building
-		1. You may get an error message about a file not being copied. You will create the correct folder in the next step.
+		1. You may get an error message that the build failed and about a file not being copied. You will create the correct folder in the next step.
 2. Build the asset bundle
 	1. Open the project in Unity
 	2. Click "Keep Talking ModKit" and then build the asset bundle
