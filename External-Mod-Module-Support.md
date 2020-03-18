@@ -115,7 +115,7 @@ Declaring this field allows for Twitch Plays to inform the module that the timer
 ```csharp
 bool TimeModeActive;
 ```
-Declaring this field allows for Twitch Plays to inform the module that the bomb is in Time Mode, where solves change the timer, this is useful for modules that use the timer's value. This field is set is `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
+Declaring this field allows for Twitch Plays to inform the module that the bomb is in Time Mode, where solves change the timer. This is useful for modules that use the timer's value. This field is set in `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
 ```csharp
 List<KMBombModule> TwitchAbandonModule;
 ```
