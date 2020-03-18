@@ -109,10 +109,6 @@ string TwitchHelpMessage;
 ```
 Declaring this field allows you to specify the help message displaying examples of how to input the command, when `!{id} help` is entered into chat. Use the `{0}` string token to denote where the module's ID should be inserted into the help text.
 ```csharp
-int TwitchModuleScore;
-```
-Declaring this field allows you to specify the amount of points the player that solved the module gets when the module has been solved.
-```csharp
 bool ZenModeActive;
 ```
 Declaring this field allows for Twitch Plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not. This field is set in `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
