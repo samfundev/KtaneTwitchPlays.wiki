@@ -1,4 +1,4 @@
-TP contains functionality to allow mod modules to provide command response directly from within their own module code, without having to write a command response class in TP:KTaNE. There are currently two implementation options available for providing the interaction: a simple way and an advanced way.
+Twitch Plays contains functionality to allow mod modules to provide command response directly from within their own module code, without having to write a command response class in TP:KTaNE. There are currently two implementation options available for providing the interaction: a simple way and an advanced way.
 
 ## Simple Implementation
 This option is useful for issuing a simple sequence of `KMSelectable` object interactions, like in *Keypad*. The method should have the exact signature declared below (can be either public or non-public, but must be non-static):
@@ -87,11 +87,11 @@ All of the tasks mentioned below are purely optional, but allow for a richer use
 ```csharp
 bool TwitchPlaysActive;
 ```
-Declaring this field allows for twitch plays to inform the module that it is currently active, this is for modules that need to display different items, or use different rules if twitch plays is active. This field is set is `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
+Declaring this field allows for Twitch Plays to inform the module that it is currently active. This is for modules that need to display different items, or use different rules if Twitch Plays is active. This field is set in `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
 ```csharp
-void TwitchHandleForcedSolve();    
+void TwitchHandleForcedSolve();
 ```
-Declaring this function allows you to know that a twitch plays admin has decided to force-solve the module, so that you can put the modules final state into the desired state you want to present, when the module is solved. Finally, you must do a HandlePass(), and ensure the module gains no strikes whatsoever. In the case of a needy module, either keep its timer at 99 seconds, or HandlePass() on activate every time, depending on the specific nature of the needy. If the twitch plays admin does ANOTHER !# solve or !solvebomb on the module, it will be forcibly solved and ALL co-routines within the module forcibly stopped. (This method cannot be static)
+Declaring this function allows you to know that a Twitch Plays admin has decided to force-solve the module, so that you can put the module’s final state into the desired state you want to present when the module is solved. Finally, you must do a HandlePass(), and ensure the module gains no strikes whatsoever. In the case of a needy module, either keep its timer at 99 seconds, or HandlePass() on activate every time, depending on the specific nature of the needy. If the Twitch Plays admin does ANOTHER !# solve or !solvebomb on the module, it will be forcibly solved and ALL co-routines within the module forcibly stopped. (This method cannot be static.)
 ```csharp
 IEnumerator TwitchHandleForcedSolve();
 ```
@@ -103,7 +103,7 @@ Declaring this field is a way for the *Advanced Implementation* to be notified t
 ```csharp
 string TwitchManualCode;
 ```
-Declaring this field allows you to specify the manual that is looked up on [The Manual Repository](https://ktane.timwi.de) when `!{id} manual` is entered into chat. 
+Declaring this field allows you to specify the manual that is looked up on [The Manual Repository](https://ktane.timwi.de) when `!{id} manual` is entered into chat.
 ```csharp
 string TwitchHelpMessage;
 ```
@@ -115,15 +115,15 @@ Declaring this field allows you to specify the amount of points the player that 
 ```csharp
 bool ZenModeActive;
 ```
-Declaring this field allows for twitch plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not. This field is set is `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
+Declaring this field allows for Twitch Plays to inform the module that the timer is counting up instead of down, for special cases, such as controlling how to sort button release times, or whether there is a low timer event or not. This field is set in `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
 ```csharp
 bool TimeModeActive;
 ```
-Declaring this field allows for twitch plays to inform the module that the bomb is in Time Mode, where solves change the timer, this is useful for modules that use the timer's value. This field is set is `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
+Declaring this field allows for Twitch Plays to inform the module that the bomb is in Time Mode, where solves change the timer, this is useful for modules that use the timer's value. This field is set is `Start()`, therefore there's no guarantee that it'll be available there, therefore the field __must__ be first accessed in a delegate in `KMBombModule.OnActivate()` or `KMNeedyModule.OnActivate()` or later.
 ```csharp
 List<KMBombModule> TwitchAbandonModule;
 ```
-Declaring this field allows for twitch plays to let the module know that it should stop processing whatever module appears in this list. Currently, the only module that uses this capability is Souvenir.
+Declaring this field allows for Twitch Plays to let the module know that it should stop processing whatever module appears in this list. Currently, the only module that uses this capability is Souvenir.
 ```csharp
 bool TwitchPlaysSkipTimeAllowed = true;
 ```
@@ -237,7 +237,7 @@ void BombExploded()
         Debug.LogFormat("[MonsplodeFight #{0}] Pressed BOOM!", _moduleId);
     }
 
-//Now the actual ProcessTwitchCommand routine. 
+//Now the actual ProcessTwitchCommand routine.
 IEnumerator ProcessTwitchCommand(string command)
 {
     int btn = -1;
@@ -257,7 +257,7 @@ IEnumerator ProcessTwitchCommand(string command)
         }
     }
     else
-    { 
+    {
         //direct name with "use"
         if (Regex.IsMatch(command, @"^use [a-z ]+$"))
         {
