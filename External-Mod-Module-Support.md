@@ -123,7 +123,7 @@ Declaring this field allows for Twitch Plays to let the module know that it shou
 ```csharp
 bool TwitchPlaysSkipTimeAllowed = true;
 ```
-Declaring this field as true allows for the timer to be skipped when the module it is in, as well as any other modules that would like to skip time, are the only unsolved modules left on the bomb. (Note, you don't have to use the yield return `"skiptime [seconds]"` option, if you wish to allow other modules such as turn the key to be solved despite your module being unsolved.
+Declaring this field as true allows for the timer to be skipped when the module it is in, as well as any other modules that would like to skip time, are the only unsolved modules left on the bomb. (Note: you don't have to use `yield return "skiptime [seconds]"` if you just wish to allow other modules such as Turn The Key to be solved despite your module being unsolved.)
 
 ## Example ProcessTwitchCommand(string command)
 
