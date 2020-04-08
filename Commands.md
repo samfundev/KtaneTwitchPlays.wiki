@@ -1,3 +1,10 @@
+# Documentation Moved
+The new documentation for commands can be found here: https://samfun123.github.io/KtaneTwitchPlays/
+
+This documentation is being kept around until everything here has been moved to the new documentation.
+
+***
+
 Here you can find a list of all the commands that normal users can do while Twitch Plays is active. It does not include commands specific to certain modules. For those, use the `!<module-id> help` command.
 
 There are three kinds of commands: Module Commands, Bomb Commands, and General Commands. 
