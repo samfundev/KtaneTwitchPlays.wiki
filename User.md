@@ -1,1 +1,0 @@
-This is the common base rank for those who have no powers. Users can only interact with active bombs if Twitch Plays is active, and are only able to use Free Play Briefcase or Mission Binder commands if current settings specifically allow absolutely anyone to do so.
