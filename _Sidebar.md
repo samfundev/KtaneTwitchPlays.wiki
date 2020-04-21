@@ -6,15 +6,7 @@
 ## Help
 * [[Setup]]
 * [[Commands]]
-
-## Levels
-* [[Streamer]]
-* [[SuperUser]]
-* [[Admin]]
-* [[Mod]]
-* [[Defuser]]
-* [[User]]
-* [[NoPoints]]
+* [[Ranks]]
 
 ## Modding
 * [[External Mod Module Support]]
