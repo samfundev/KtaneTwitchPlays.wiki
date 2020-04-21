@@ -1,1 +1,0 @@
-Defusers are players who are able to interact with Twitch Plays while whitelist is enabled.
