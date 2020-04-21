@@ -1,1 +1,0 @@
-This is a special rank that people can gain a bad “promotion” to in order to keep them from earning points for solving modules (used as a punishment). If for some reason they are still able to interact with bombs, any points they would have earned instead go into the bonus pool.
