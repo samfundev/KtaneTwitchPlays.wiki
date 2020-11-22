@@ -49,14 +49,14 @@ This implementation option will allow you to do the following:
     * `"strike"` indicates that this command will cause a strike at some later point; all this does is tell Twitch Plays to attribute the strike to the author of this command
     * `"solve"` indicates that this command will solve the module at some later point; all this does is tell Twitch Plays to attribute the solve to the author of this command
     * `"unsubmittablepenalty"` indicates that the command couldn't submit an answer and **should only be used to prevent users from guessing the answer**. This should not be used if an answer could never be submittable for a module.
-    * `"strikemessage {message}"` allows you to tell the user why they got a strike if it isn't clear
+    * `"strikemessage {message}"` allows you to tell the user why they got a strike if it isn't clear.*
     * `"trycancel [message]"` indicates that this command is allowed to be cancelled at the given time of the yield. Just know that you won't be able to clean up if you do your cancel this way, and there is a pending !cancel or !stop. `[message]` is optional, but if specified, gets pasted to chat when the command in cancelled.
     * `"trywaitcancel {time} [message]"` causes Twitch Plays to wait for the given time, and any time during the entire duration, the command may cancel. Like `"trycancel"`, you won't be able to clean up if you cancel this way. Also like `"trycancel"`, `"[message]"` is optional.
     * `"trycancelsequence"` - Indicates that the `KMSelectable[]` sequence that follows this command should be cancelled if a `"!cancel"` or `"!stop"` is issued mid-way through that sequence.
     * `"cancelled"` indicates that you have stopped processing the command in response to the `TwitchShouldCancelCommand` bool being set to true.
-    * `"sendtochat {message}"` Send a message directly to twitch chat.
-    * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
-    * `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.
+    * `"sendtochat {message}"` Send a message directly to twitch chat.*
+    * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.*
+    * `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.*
     * `"multiple strikes"` Indicates that the issued command is going to cause more than one strike, so should disable the internal strike tracker in order to avoid flooding the chat with `"VoteNay Module {id} got a strike! +1 strike to {Nickname}"` for as many strikes as will be awarded. This also disables the internal solve tracker as well. This allows for sending additional messages or continue processing commands regardless of the solve/strike state.
     * `"end multiple strikes"` Indicates that the strike tracker should be enabled. If any strikes were issued during the time it was disabled, they will be awarded and the routine stopped at that point, otherwise, it will just cancel the `"VoteNay Module {id} got 0 strikes! +0 strike to {Nickname}"` message that would otherwise be posted. Likewise, if the module was solved at the time this command is issued, the processing will be stopped as of that point as well.
     * `"autosolve"` can be used to automatically solve the module, as if it threw an exception while solving.
@@ -73,7 +73,7 @@ This implementation option will allow you to do the following:
 * A `Quaternion[]` object to change the orientation of the bomb, and the camera side view. This object should have two Quaternions in it. One is the form of (Quaternion.Euler(x,0,0) * Quaternion.Euler(0,y,0) * (Quaternion.Euler(0,0,z)), and the second one in the form of Quaternion.Euler(x,y,z) The former is for the Bomb, the latter for the camera side view.).
 * A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the module name.
 
-`sendtochat`, `sendtochaterror`, `senddelayedmessage` and `strikemessage` allows you to include the user's name and the module's code by using `{0}` and `{1}` respectively. Example: `sendtochat {0}, !{1} command` could send to chat `samfun123, !1 command`.
+\* `sendtochat`, `sendtochaterror`, `senddelayedmessage` and `strikemessage` allows you to include the user's name and the module's code by using `{0}` and `{1}` respectively. Example: `sendtochat {0}, !{1} command` could send to chat `samfundev, !1 command`. You can disable this functionality by putting `!f` at the end of the action. Example: `sendtochat!f`. This is done using `string.Format` so if you don't disable this functionality, you'll need to escape any `{` or `}` characters that may appear in the message.
 
 If you wish to send something to chat without focusing the module, then yield return one of the following commands as the VERY first yield return. The command will stop being processed after this yield return. If you need to send more than one line, break up the lines using `"\n"`.
 
