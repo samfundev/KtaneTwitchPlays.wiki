@@ -45,18 +45,18 @@ This implementation option will allow you to do the following:
 * Wait for the next frame using `yield return null;`
 * A `KMSelectable` object to hold down; Twitch Plays will hold down the interaction of this object until the **same** `KMSelectable` object is yielded again, either by this command or a subsequent command
 * A `KMSelectable []` array. This causes ALL of the buttons to be pressed unless one of the ones pressed causes a strike, in which case, the remainder of the sequence is aborted.
-* A string to denote special cases like the following:
+* A string to denote special methods like the following:
     * `"strike"` indicates that this command will cause a strike at some later point; all this does is tell Twitch Plays to attribute the strike to the author of this command
     * `"solve"` indicates that this command will solve the module at some later point; all this does is tell Twitch Plays to attribute the solve to the author of this command
     * `"unsubmittablepenalty"` indicates that the command couldn't submit an answer and **should only be used to prevent users from guessing the answer**. This should not be used if an answer could never be submittable for a module.
-    * `"strikemessage {message}"` allows you to tell the user why they got a strike if it isn't clear.*
-    * `"trycancel [message]"` indicates that this command is allowed to be cancelled at the given time of the yield. Just know that you won't be able to clean up if you do your cancel this way, and there is a pending !cancel or !stop. `[message]` is optional, but if specified, gets pasted to chat when the command in cancelled.
+    * `"strikemessage {message}"` allows you to tell the user why they got a strike if it isn't clear. More information can be found [here](#sendtochat-methods).
+    * `"trycancel [message]"` indicates that this command is allowed to be cancelled at the given time of the yield. Just know that you won't be able to clean up if you do your cancel this way, and there is a pending !cancel or !stop. `[message]` is optional, but if specified, gets sent to chat when the command in cancelled.
     * `"trywaitcancel {time} [message]"` causes Twitch Plays to wait for the given time, and any time during the entire duration, the command may cancel. Like `"trycancel"`, you won't be able to clean up if you cancel this way. Also like `"trycancel"`, `"[message]"` is optional.
     * `"trycancelsequence"` - Indicates that the `KMSelectable[]` sequence that follows this command should be cancelled if a `"!cancel"` or `"!stop"` is issued mid-way through that sequence.
     * `"cancelled"` indicates that you have stopped processing the command in response to the `TwitchShouldCancelCommand` bool being set to true.
-    * `"sendtochat {message}"` Send a message directly to twitch chat.*
-    * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.*
-    * `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.*
+    * `"sendtochat {message}"` Send a message directly to twitch chat. More information can be found [here](#sendtochat-methods).
+    * `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid. More information can be found [here](#sendtochat-methods).
+    * `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds. More information can be found [here](#sendtochat-methods).
     * `"multiple strikes"` Indicates that the issued command is going to cause more than one strike, so should disable the internal strike tracker in order to avoid flooding the chat with `"VoteNay Module {id} got a strike! +1 strike to {Nickname}"` for as many strikes as will be awarded. This also disables the internal solve tracker as well. This allows for sending additional messages or continue processing commands regardless of the solve/strike state.
     * `"end multiple strikes"` Indicates that the strike tracker should be enabled. If any strikes were issued during the time it was disabled, they will be awarded and the routine stopped at that point, otherwise, it will just cancel the `"VoteNay Module {id} got 0 strikes! +0 strike to {Nickname}"` message that would otherwise be posted. Likewise, if the module was solved at the time this command is issued, the processing will be stopped as of that point as well.
     * `"autosolve"` can be used to automatically solve the module, as if it threw an exception while solving.
@@ -73,15 +73,20 @@ This implementation option will allow you to do the following:
 * A `Quaternion[]` object to change the orientation of the bomb, and the camera side view. This object should have two Quaternions in it. One is the form of (Quaternion.Euler(x,0,0) * Quaternion.Euler(0,y,0) * (Quaternion.Euler(0,0,z)), and the second one in the form of Quaternion.Euler(x,y,z) The former is for the Bomb, the latter for the camera side view.).
 * A `string[]` object can be used to detonate the bomb if the first string is `detonate` or `explode`. The next string can optionally be a reason why and you can also add a third string to override the module name.
 
-\* `sendtochat`, `sendtochaterror`, `senddelayedmessage` and `strikemessage` allows you to include the user's name and the module's code by using `{0}` and `{1}` respectively. Example: `sendtochat {0}, !{1} command` could send to chat `samfundev, !1 command`. You can disable this functionality by putting `!f` at the end of the action. Example: `sendtochat!f`. This is done using `string.Format` so if you don't disable this functionality, you'll need to escape any `{` or `}` characters that may appear in the message.
-
-If you wish to send something to chat without focusing the module, then yield return one of the following commands as the VERY first yield return. The command will stop being processed after this yield return. If you need to send more than one line, break up the lines using `"\n"`.
-
-* `"sendtochat {message}"` Send a message directly to twitch chat.
-* `"sendtochaterror {message}"` Sends a message to the chat about why a users command was invalid.
-* `"senddelayedmessage {time} {message}"` Sends a message to chat after `{time}` seconds.
-
 Also, be aware that Twitch Plays plays the commands out in a single-queue and doesn't dispatch the actions simultaneously. To this fact, ensure that your command response doesn't halt the coroutine excessively, unless the module's design explicitly infers this style of behaviour (like releasing a button on a specific condition).
+
+### `sendtochat` Methods
+These methods have a few details that are important to know:
+#### Formatting
+These methods allows you to include the user's name and the module's code by using `{0}` and `{1}` respectively. Example: `sendtochat {0}, !{1} command` could send to chat `samfundev, !1 command`. You can disable this functionality by using the `!f` [flag](#flags). If you don't disable it, you should escape any `{` or `}` characters that may appear in the message since this formatting is done using [`string.Format()`](https://learn.microsoft.com/en-us/dotnet/api/system.string.format).
+
+#### Flags
+Flags can be added to these methods by putting `!` then the flags after the method name. Example: `sendtochat!fh`. The available flags are:
+* `f` disables [formatting](#formatting).
+* `h` halts command processing like `yield break` does.
+
+#### Instant Responses
+If you wish to send something to chat without focusing the module, then `yield return` one of the methods as the VERY first yield return. You MUST stop command processing with either the `!h` [flag](#flags) or `yield break`. Not doing so causes inconsistent behavior. If you need to send more than one line, break up the lines using `"\n"`.
 
 ## Additional Implementation Tasks
 All of the tasks mentioned below are purely optional, but allow for a richer user-to-module interaction. Again, these can be public or non-public.
