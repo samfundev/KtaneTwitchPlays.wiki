@@ -193,6 +193,7 @@ public IEnumerator ProcessTwitchCommand(string command)
 
     if (int.TryParse(position, out positionIndex))
     {
+        yield return null;
         positionIndex--;
         while (positionIndex != _currentColourSequenceIndex)
         {
@@ -205,6 +206,7 @@ public IEnumerator ProcessTwitchCommand(string command)
     }
     else if (position.Equals("any", StringComparison.InvariantCultureIgnoreCase))
     {
+        yield return null;
         yield return buttonSelectable;
         yield return new WaitForSeconds(0.1f);
         yield return buttonSelectable;
