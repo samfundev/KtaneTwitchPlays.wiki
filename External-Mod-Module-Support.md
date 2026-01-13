@@ -1,5 +1,7 @@
 Twitch Plays contains functionality to allow mod modules to provide command response directly from within their own module code, without having to write a command response class in TP:KTaNE. There are currently two implementation options available for providing the interaction: a simple way and an advanced way.
 
+The modkit will allow you to test your TP support and should be enough for most modules. But if you need to test your TP support in-game, you can skip configuring a twitch channel and instead use the chat simulator where you can send and view chat messages. You can open this by typing "tpdebug" on your keyboard.
+
 ## Simple Implementation
 This option is useful for issuing a simple sequence of `KMSelectable` object interactions, like in *Keypad*. The method should have the exact signature declared below (can be either public or non-public, but must be non-static):
 
@@ -97,13 +99,11 @@ Declaring this field allows for Twitch Plays to inform the module that it is cur
 ```csharp
 void TwitchHandleForcedSolve();
 ```
-Declaring this function allows you to know that a Twitch Plays admin has decided to force-solve the module, so that you can put the module’s final state into the desired state you want to present when the module is solved. Finally, you must do a HandlePass(), and ensure the module gains no strikes whatsoever. In the case of a needy module, either keep its timer at 99 seconds, or HandlePass() on activate every time, depending on the specific nature of the needy. If the Twitch Plays admin does ANOTHER !# solve or !solvebomb on the module, it will be forcibly solved and ALL co-routines within the module forcibly stopped. (This method cannot be static.)
+Declaring this function allows you to know that a Twitch Plays admin has decided to force-solve the module, so that you can put the module’s final state into the desired state you want to present when the module is solved. Finally, you must do a HandlePass(), and ensure the module gains no strikes whatsoever. In the case of a needy module, either keep its timer at 99 seconds, or HandlePass() on activate every time, depending on the specific nature of the needy. If the Twitch Plays admin does ANOTHER !# solve or !solvebomb on the module, it will be forcibly solved. If an exception occurs, the module will be forcibly solved and have it's coroutines stopped. (This method cannot be static.)
 ```csharp
 IEnumerator TwitchHandleForcedSolve();
 ```
-This version of TwitchHandleForcedSolve() allows the module to be be added into the forced solve queue. If you wish to pass the turn on to another module in the queue, for example, you have a long wait, `yield return true;`. You cannot have both types of TwitchHandleForcedSolve() in your code.
-```csharp
-bool TwitchShouldCancelCommand;
+This version of TwitchHandleForcedSolve() allows the module to be be added into the forced solve queue. If you wish to pass the turn on to another module in the queue, for example, you have a long wait, `yield return true;`. You cannot have both types of TwitchHandleForcedSolve() in your code. If this coroutine completes and the module isn't solved, it will be forcibly solved.
 ```
 Declaring this field is a way for the *Advanced Implementation* to be notified that it should cancel command processing. If you define this and see in the code that the value of the field is set to true, then stop processing the command, clean up, then do a `yield return "cancelled"` to acknowledge the cancel.
 ```csharp
